@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover North Wales: practical family day-out ideas, travel links and local places to explore.">
+<title>Discover North Wales | Your perfect day out starts here</title>
+<style>
+:root{--navy:#172c3b;--mint:#b8e3d0;--paper:#f3f5f4;--ink:#29313a;--line:#dce3e0;--green:#17634e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:34px 20px 28px}
+.wrap{max-width:1050px;margin:auto} .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--mint);font-weight:700}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:10px 0}header p{max-width:680px;color:#e2ece8;margin:12px 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:10px}nav a,.btn{display:inline-block;text-decoration:none;border:0;border-radius:12px;padding:11px 16px;background:var(--mint);color:var(--navy);font-weight:750;cursor:pointer}
+nav a.secondary{background:#fff;color:var(--navy)}
+main{padding:22px 16px 50px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 22px;box-shadow:0 3px 14px #172c3b0b}
+h2{color:var(--navy);font-size:26px;line-height:1.2;margin:0 0 12px}h3{color:var(--navy);font-size:21px;line-height:1.25;margin:8px 0}
+.intro{color:#56616a;margin:0 0 16px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-weight:700;color:var(--navy);font-size:14px}
+select{width:100%;margin-top:5px;padding:12px;border:1px solid #bdc9c4;border-radius:10px;background:white;color:#202830;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn.dark{background:var(--navy);color:white}
+#status{margin:14px 0 0;color:#56616a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff}
+.tag{display:inline-block;background:#e5f3ed;color:#205c49;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:750}
+.card p{margin:9px 0;color:#3f4a52}.card a{color:var(--green);font-weight:700}
+.note{background:#eef8f4;border-left:4px solid #278466;padding:13px 15px;border-radius:8px}
+.linklist{display:flex;flex-wrap:wrap;gap:10px}.linklist a{color:var(--green);font-weight:700}
+footer{background:var(--navy);color:#e2ece8;padding:22px 16px;text-align:center}
+@media(max-width:520px){header{padding-top:28px}.panel{padding:17px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Discover North Wales</div>
+<h1>Your perfect day out starts here.</h1>
+<p>Family-friendly ideas, local places and useful travel links for exploring North Wales, from the coast to Eryri.</p>
+<nav>
+<a href="#planner">Plan my day</a><a class="secondary" href="#places">Explore places</a><a class="secondary" href="#travel">Bus &amp; train</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<section class="panel" id="planner">
+<h2>Plan your day out</h2>
+<p class="intro">Choose a few details and we'll show ideas that match. You can change your choices and plan again at any time.</p>
+<div class="formgrid">
+<div><label for="area">Where are you staying?</label><select id="area"><option value="coast">Rhyl, Prestatyn &amp; the coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="anglesey">Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
+<div><label for="budget">Group budget</label><select id="budget"><option value="free">Free days out only</option><option value="low">Low-cost days out</option><option value="any">Any budget</option></select></div>
+<div><label for="interest">What sounds good?</label><select id="interest"><option value="any">A bit of everything</option><option value="indoor">Indoor fun &amp; rainy days</option><option value="outdoor">Beaches, parks &amp; outdoors</option><option value="history">History &amp; culture</option><option value="animals">Animals &amp; nature</option></select></div>
+<div><label for="group">Who's coming?</label><select id="group"><option value="family">Family with mixed ages</option><option value="little">Young children</option><option value="primary">Primary-age children</option><option value="teens">Teenagers</option><option value="adults">Adults</option></select></div>
+<div><label for="weather">What's the weather doing?</label><select id="weather"><option value="any">Any weather</option><option value="rain">Rainy or cold</option><option value="dry">Dry and bright</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="plan" type="button">Plan our day out →</button><button class="btn dark" id="surprise" type="button">Surprise me! ✨</button></div>
+<p id="status" aria-live="polite">Showing a selection of ideas. Choose your preferences and tap “Plan our day out”.</p>
+</section>
+
+<section class="panel" id="results">
+<h2>Ideas for your day out</h2>
+<div class="cards" id="resultsGrid">
+<article class="card"><span class="tag">Free activity</span><h3>Kinmel Bay Beach &amp; Promenade</h3><p>A simple seaside outing for sandcastles, fresh air and a promenade stroll. Check tide times and local beach notices.</p><a href="https://www.denbighshire.gov.uk/" target="_blank" rel="noopener">Local visitor information ↗</a></article>
+<article class="card"><span class="tag">Indoor family fun</span><h3>Wonderland Soft Play, Rhyl</h3><p>An indoor soft-play option for children, useful when the weather turns wet. Check current opening times, age guidance, prices and availability before setting off.</p><a href="https://www.google.com/maps/search/?api=1&query=Wonderland+Soft+Play+Rhyl" target="_blank" rel="noopener">Find Wonderland Soft Play, Rhyl ↗</a></article>
+</div>
+</section>
+
+<section class="panel" id="places">
+<h2>Explore North Wales by area</h2>
+<div class="cards">
+<article class="card"><h3>Rhyl &amp; Kinmel Bay</h3><p>Beach walks, family attractions, parks and indoor rainy-day options.</p><a href="https://www.visitwales.com/" target="_blank" rel="noopener">Explore visitor ideas ↗</a></article>
+<article class="card"><h3>Prestatyn &amp; the coast</h3><p>Coastal paths, beaches and easy-going days outdoors.</p><a href="https://www.visitwales.com/" target="_blank" rel="noopener">Explore visitor ideas ↗</a></article>
+<article class="card"><h3>Conwy &amp; Llandudno</h3><p>Historic streets, castle views, seaside walks and family attractions.</p><a href="https://www.visitconwy.org.uk/" target="_blank" rel="noopener">Visit Conwy ↗</a></article>
+<article class="card"><h3>Anglesey</h3><p>Beaches, coastal scenery, wildlife and small-town exploring.</p><a href="https://www.visitanglesey.co.uk/" target="_blank" rel="noopener">Visit Anglesey ↗</a></article>
+<article class="card"><h3>Gwynedd &amp; Eryri</h3><p>Mountain scenery, railways, outdoor adventures and historic places.</p><a href="https://www.visitsnowdonia.info/" target="_blank" rel="noopener">Explore Eryri ↗</a></article>
+<article class="card"><h3>Inland North Wales</h3><p>Gardens, heritage sites, countryside walks and family days out.</p><a href="https://www.visitwales.com/" target="_blank" rel="noopener">Explore visitor ideas ↗</a></article>
+</div>
+</section>
+
+<section class="panel" id="travel">
+<h2>Explore North Wales by bus and train</h2>
+<p class="intro">Use official journey planners for current routes, timetables, fares and disruption updates. Services and ticket conditions can change.</p>
+<div class="note"><strong>1bws day tickets:</strong> Check the latest ticket prices, validity and exclusions before travelling. Some services and demand-responsive journeys may have different rules.</div>
+<div class="linklist" style="margin-top:16px">
+<a href="https://traws.cymru/en/1bws" target="_blank" rel="noopener">1bws tickets ↗</a>
+<a href="https://www.traveline.cymru/" target="_blank" rel="noopener">Traveline Cymru ↗</a>
+<a href="https://www.arrivabus.co.uk/locations/wales" target="_blank" rel="noopener">Arriva Wales ↗</a>
+<a href="https://traws.cymru/" target="_blank" rel="noopener">TrawsCymru ↗</a>
+<a href="https://tfw.wales/plan-a-journey" target="_blank" rel="noopener">Plan a train journey ↗</a>
+<a href="https://qr.tfw.wales/service-status/live-arrivals-and-departures" target="_blank" rel="noopener">Live train information ↗</a>
+<a href="https://traws.cymru/en/maps/67" target="_blank" rel="noopener">North Wales network map ↗</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Discover North Wales · Your perfect day out starts here.</div></footer>
+<script>
+(function(){
+const places=[
+{name:"Kinmel Bay Beach & Promenade",area:"coast",cost:"free",kind:"outdoor",weather:"dry",desc:"A simple seaside outing for sandcastles, fresh air and a promenade stroll. Check tide times and local beach notices.",tag:"Free activity",url:"https://www.denbighshire.gov.uk/"},
+{name:"Wonderland Soft Play, Rhyl",area:"coast",cost:"low",kind:"indoor",weather:"rain",desc:"An indoor soft-play option for children, useful when the weather turns wet. Check current opening times, age guidance, prices and availability before setting off.",tag:"Indoor family fun",url:"https://www.google.com/maps/search/?api=1&query=Wonderland+Soft+Play+Rhyl"},
+{name:"Rhyl Museum",area:"coast",cost:"free",kind:"history",weather:"rain",desc:"An indoor stop to discover local stories and exhibits. Check visitor information before travelling.",tag:"Free indoor stop",url:"https://www.denbighshire.gov.uk/"},
+{name:"Kinmel Dunes Local Nature Reserve",area:"coast",cost:"free",kind:"animals",weather:"dry",desc:"Explore coastal nature and wildlife on a gentle outdoor visit.",tag:"Free nature spot",url:"https://www.denbighshire.gov.uk/"},
+{name:"Prestatyn Beach",area:"coast",cost:"free",kind:"outdoor",weather:"dry",desc:"A classic North Wales beach visit for fresh air and a seaside wander.",tag:"Free activity",url:"https://www.visitwales.com/"},
+{name:"SC2 Rhyl",area:"coast",cost:"low",kind:"indoor",weather:"rain",desc:"Indoor waterpark and family activities. Check sessions, age and height rules, prices and availability.",tag:"Indoor family fun",url:"https://www.sc2rhyl.co.uk/"},
+{name:"RSPB Conwy",area:"conwy",cost:"low",kind:"animals",weather:"any",desc:"A nature reserve with wildlife watching and accessible trails. Check admission and current facilities.",tag:"Wildlife & nature",url:"https://www.rspb.org.uk/days-out/reserves/conwy/"},
+{name:"Conwy Castle",area:"conwy",cost:"low",kind:"history",weather:"dry",desc:"Explore a landmark medieval castle and enjoy views over the town and estuary.",tag:"History & heritage",url:"https://cadw.gov.wales/"},
+{name:"Welsh Mountain Zoo",area:"conwy",cost:"low",kind:"animals",weather:"any",desc:"A family visit with animals and views over the coast. Check opening times and ticket prices.",tag:"Animal attraction",url:"https://www.welshmountainzoo.org/"},
+{name:"Llandudno Promenade",area:"conwy",cost:"free",kind:"outdoor",weather:"dry",desc:"A traditional seaside stroll with views across the bay.",tag:"Free activity",url:"https://www.visitconwy.org.uk/"},
+{name:"Bodnant Garden",area:"conwy",cost:"low",kind:"outdoor",weather:"dry",desc:"Explore beautiful gardens and woodland paths. Check seasonal opening and admission.",tag:"Gardens & outdoors",url:"https://www.nationaltrust.org.uk/visit/wales/bodnant-garden"},
+{name:"GreenWood Family Park",area:"eryri",cost:"low",kind:"outdoor",weather:"dry",desc:"A family adventure park. Check seasonal opening, rides and ticket information.",tag:"Family attraction",url:"https://greenwoodfamilypark.co.uk/"},
+{name:"Anglesey beaches",area:"anglesey",cost:"free",kind:"outdoor",weather:"dry",desc:"Choose from beautiful sandy beaches and coastal viewpoints around the island.",tag:"Free activity",url:"https://www.visitanglesey.co.uk/"},
+{name:"Great Orme Tramway",area:"conwy",cost:"low",kind:"outdoor",weather:"any",desc:"A historic tramway with spectacular views. Check operating dates and tickets.",tag:"Family experience",url:"https://www.greatormetramway.com/"},
+{name:"National Slate Museum",area:"eryri",cost:"free",kind:"history",weather:"rain",desc:"Discover the slate heritage of Wales at this museum. Check current visitor arrangements.",tag:"Free heritage stop",url:"https://museum.wales/slate/"},
+{name:"Llanberis Lake Railway",area:"eryri",cost:"low",kind:"outdoor",weather:"dry",desc:"A scenic narrow-gauge railway journey beside the lake. Check timetable and fares.",tag:"Scenic family trip",url:"https://www.lake-railway.co.uk/"},
+{name:"Greenfield Valley Heritage Park",area:"inland",cost:"low",kind:"history",weather:"any",desc:"Explore heritage buildings, woodland and open spaces. Check opening times.",tag:"Heritage & outdoors",url:"https://greenfieldvalley.com/"},
+{name:"Pontcysyllte Aqueduct",area:"inland",cost:"free",kind:"outdoor",weather:"dry",desc:"See the remarkable canal aqueduct and enjoy the surrounding landscape.",tag:"Free heritage site",url:"https://www.pontcysyllte-aqueduct.co.uk/"}
+];
+const $=id=>document.getElementById(id);
+function render(){
+ const area=$("area").value,budget=$("budget").value,interest=$("interest").value,weather=$("weather").value;
+ let matches=places.filter(p=>(p.area===area || area==="coast"&&p.area==="coast")&&(budget==="any"||budget==="low"||p.cost==="free")&&(interest==="any"||p.kind===interest)&&(weather==="any"||weather==="rain"&&p.weather==="rain"||weather==="dry"&&p.weather==="dry"));
+ if(!matches.length) matches=places.filter(p=>(p.area===area||area==="coast"&&p.area==="coast")&&(budget!=="free"||p.cost==="free"));
+ $("resultsGrid").innerHTML=matches.map(p=>`<article class="card"><span class="tag">${p.tag}</span><h3>${p.name}</h3><p>${p.desc}</p><a href="${p.url}" target="_blank" rel="noopener">Check visitor information ↗</a></article>`).join("");
+ $("status").textContent=`Showing ${matches.length} matching ${matches.length===1?"idea":"ideas"}. Check details with each attraction before setting off.`;
+ $("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("plan").addEventListener("click",render);
+$("surprise").addEventListener("click",function(){const pick=places[Math.floor(Math.random()*places.length)];$("area").value=pick.area;$("budget").value="any";$("interest").value="any";$("weather").value="any";render();});
+})();
+</script>
+</body>
+</html>
