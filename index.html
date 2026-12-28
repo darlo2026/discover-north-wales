@@ -1,211 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover North Wales: family days out, attractions and public transport ideas.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Discover North Wales | Your perfect day out starts here</title>
+<meta name="description" content="Family days out, funfairs, beaches and attractions across North Wales.">
 <style>
-:root{--navy:#172c3b;--mint:#b8e3d0;--paper:#f3f5f4;--ink:#29313a;--muted:#52616b;--line:#dce5e1}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Arial,sans-serif}
-header{background:var(--navy);color:white;padding:28px 20px 34px}header .inner,main,footer{max-width:1050px;margin:auto}
-.brand{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);font-weight:bold}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.08;margin:12px 0}
-header p{max-width:680px;color:#e2ece8;margin:10px 0 20px}
-nav{display:flex;gap:10px;flex-wrap:wrap}nav a,.btn{display:inline-block;padding:10px 16px;border-radius:9px;background:var(--mint);color:var(--navy);font-weight:bold;text-decoration:none;border:0;cursor:pointer}
-main{padding:22px 16px 50px}.panel{background:white;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 3px 14px #172c3b0c}
-h2{color:var(--navy);font-size:26px;line-height:1.2;margin:0 0 12px}h3{margin:0 0 6px;color:var(--navy)}
-.small{font-size:14px;color:var(--muted)}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-label{display:block;font-weight:bold;color:var(--navy);font-size:14px}input,select{width:100%;padding:12px;border:1px solid #aebdb7;border-radius:9px;background:white;font:inherit;margin-top:5px}
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
-.place{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.tag{display:inline-block;background:#e4f1eb;color:#185440;padding:3px 10px;border-radius:30px;font-size:13px;font-weight:bold;margin:5px 4px 5px 0}
-.place a,.link{color:#12634e;font-weight:bold}.place p{margin:7px 0}
-.transport-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.transport{background:#f7faf8;border:1px solid var(--line);padding:16px;border-radius:12px}
-.transport a{display:inline-block;margin:5px 10px 0 0;color:#12634e;font-weight:bold}
-.notice{background:#fff8e7;border-left:4px solid #d9a441;padding:12px 15px;border-radius:8px}
-footer{padding:0 16px 30px;color:var(--muted);font-size:13px}
-@media(max-width:520px){header{padding:24px 17px}main{padding:14px 12px 35px}.panel{padding:17px}}
-</style>
-</head>
-<body>
-<header><div class="inner">
-<div class="brand">Discover North Wales</div>
-<h1>Your perfect day out starts here.</h1>
-<p>Family days out, coast and countryside, castles, wildlife and practical travel ideas across North Wales.</p>
-<nav><a href="#planner">Plan a day out</a><a href="#places">Explore by area</a><a href="#travel">Bus & train info</a></nav>
-</div></header>
-<main>
-<section class="panel" id="planner">
-<h2>Plan your day out</h2>
-<p>Choose your budget, interests, children's age group and the weather. The planner now includes more free indoor rainy-day ideas, including local libraries and a free photography gallery, alongside beaches, nature and family attractions around the North Wales coast.</p>
+:root{--navy:#172c3b;--mint:#b8e3d0;--paper:#f3f5f4;--ink:#29313a;--green:#17634e;--line:#dbe3df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:36px 18px 28px}.wrap{max-width:1100px;margin:auto}
+.kicker{color:var(--mint);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.03;margin:9px 0}header p{max-width:690px;color:#e2eee9}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}nav a,.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--mint);color:var(--navy);font-weight:800;text-decoration:none;cursor:pointer}
+nav a.alt{background:white}
+main{padding:22px 15px 45px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+h2{margin:0 0 10px;color:var(--navy);font-size:26px}.muted{color:#5a656d}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-top:18px}
+.photo{position:relative;overflow:hidden;border-radius:15px;min-height:180px;background:#dce6e2}
+.photo img{width:100%;height:100%;min-height:180px;object-fit:cover;display:block}
+.photo strong{position:absolute;left:12px;bottom:12px;color:white;background:#172c3bdc;padding:7px 10px;border-radius:8px}
+.credit{font-size:11px;color:#647078;margin-top:4px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+label{font-weight:750;color:var(--navy);font-size:14px}select{width:100%;margin-top:5px;padding:11px;border:1px solid #bcc9c3;border-radius:10px;background:white;font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.btn.dark{background:var(--navy);color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}
+.card img{width:100%;height:135px;object-fit:cover;display:block;background:#e5ece8}
+.cardbody{padding:14px}.tag{display:inline-block;border-radius:99px;background:#e7f4ee;color:#205b48;padding:3px 9px;font-size:12px;font-weight:800}
+.card h3{color:var(--navy);margin:8px 0 5px;font-size:19px}.card p{margin:5px 0 10px;color:#46525a;font-size:14px}
+.card a{color:var(--green);font-weight:750;font-size:14px}
+.note{background:#eef8f4;border-left:4px solid #278466;padding:12px 14px;border-radius:8px}
+.links{display:flex;flex-wrap:wrap;gap:13px}.links a{color:var(--green);font-weight:750}
+footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
+@media(max-width:650px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid .photo:first-child{grid-column:span 2}.panel{padding:16px}}
+</style></head><body>
+<header><div class="wrap"><div class="kicker">Discover North Wales</div><h1>Your perfect day out starts here.</h1>
+<p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#travel">Bus &amp; train</a></nav>
+<div class="hero-grid">
+<div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
+<div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
+<div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg" alt="Conwy Castle"><strong>Conwy Castle</strong></div><div class="credit">Photo: Nilfanion, CC BY-SA 4.0, via Wikimedia Commons</div></div>
+</div></div></header>
+<main class="wrap">
+<section class="panel" id="planner"><h2>Plan your day out</h2><p class="muted">Choose an area, budget and type of activity. The planner will show matching ideas from our growing directory.</p>
 <div class="filters">
-<div><label for="area">Where are you staying?</label><select id="area"><option value="all">Anywhere in North Wales</option><option value="coast">Rhyl, Prestatyn & the coast</option></select></div>
-<div><label for="budget">Group budget</label><select id="budget"><option value="any">Any budget</option><option value="free">Free days out only</option><option value="paid">Paid activities are okay</option></select></div>
-<div><label for="interest">What sounds good?</label><select id="interest"><option value="all">A mixture of activities</option><option value="beach">Beaches & outdoors</option><option value="nature">Wildlife & nature</option><option value="play">Playgrounds & little ones</option><option value="indoor">Indoor fun & rainy days</option><option value="active">Active days & teenagers</option><option value="history">History & local culture</option></select></div>
-<div><label for="group">Who is coming?</label><select id="group"><option value="family">Family with mixed ages</option><option value="toddler">Babies & toddlers</option><option value="children">Primary-age children</option><option value="teens">Teenagers</option><option value="adults">Adults</option></select></div>
-<div><label for="weather">What's the weather doing?</label><select id="weather"><option value="any">Any weather</option><option value="sun">Dry weather / outdoors</option><option value="rain">Rainy day / indoors</option></select></div>
-</div>
-<button class="btn" id="planDayButton" type="button" style="margin-top:16px">Plan our day out →</button>
-<button class="btn" id="surpriseDayButton" type="button" style="margin-top:10px;background:#172c3b;color:white">Surprise me! ✨</button>
-<div id="suggestions" aria-live="polite"></div>
-<p class="small">Suggestions are starting points, not live availability or travel directions. Check access, opening times, prices and weather before setting off. Free means no admission charge for the activity itself; travel, parking, refreshments or optional activities may still cost.</p>
-</section>
-
-<section class="panel" id="places">
-<h2>Explore North Wales by area</h2>
-<p>Browse ideas from the coast to the mountains and island. Some attractions are free to explore; others charge admission or have seasonal opening.</p>
-<div class="results" id="placeCards">
-<article class="place" data-area="coast" data-kind="beach" data-cost="free"><h3>Rhyl & Kinmel Bay</h3><p>Beaches, promenade, Kinmel Dunes, Rhyl Miniature Railway, Rhyl Museum and family seaside activities.</p><span class="tag">Coast</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="coast" data-kind="beach" data-cost="free"><h3>Prestatyn & Talacre</h3><p>Prestatyn beaches, coastal paths and Talacre Beach with its Point of Ayr lighthouse views.</p><span class="tag">Beaches</span><span class="tag">Mostly free outdoors</span></article>
-<article class="place" data-area="conwy" data-kind="history" data-cost="paid"><h3>Conwy</h3><p>Conwy Castle, town walls, historic streets and the smallest house. Combine heritage with a harbour walk.</p><span class="tag">History</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="conwy" data-kind="family" data-cost="paid"><h3>Llandudno & Great Orme</h3><p>Llandudno Pier, Great Orme walks, tramway and cable car experiences, with wide views over the coast.</p><span class="tag">Seaside</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="conwy" data-kind="wildlife" data-cost="paid"><h3>Colwyn Bay & Conwy Valley</h3><p>Welsh Mountain Zoo, RSPB Conwy Nature Reserve, Bodnant Garden and walks around the valley.</p><span class="tag">Nature</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="eryri" data-kind="beach" data-cost="free"><h3>Betws-y-Coed & Eryri</h3><p>Forest walks, riverside paths, Swallow Falls and mountain scenery. Check trail conditions before walking.</p><span class="tag">Outdoors</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="eryri" data-kind="family" data-cost="paid"><h3>Caernarfon & the Slate Landscape</h3><p>Caernarfon Castle, slate heritage attractions and gateways to mountain and coastal adventures.</p><span class="tag">Heritage</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="anglesey" data-kind="beach" data-cost="free"><h3>Anglesey</h3><p>Beaumaris, beaches, coastal paths, historic sites and family-friendly places around the island.</p><span class="tag">Island days out</span><span class="tag">Free & paid</span></article>
-<article class="place" data-area="east" data-kind="history" data-cost="free"><h3>Flintshire & Deeside</h3><p>Flint Castle, Wepre Park, Greenfield Valley and woodland walks. A good mix of history and outdoor time.</p><span class="tag">History & nature</span><span class="tag">Many free options</span></article>
-<article class="place" data-area="east" data-kind="history" data-cost="paid"><h3>Denbighshire & Wrexham</h3><p>Denbigh Castle, Ruthin heritage, market towns, parks and the Pontcysyllte Aqueduct area.</p><span class="tag">Heritage</span><span class="tag">Free & paid</span></article>
-</div>
-</section>
-
-<section class="panel" id="travel">
-<h2>Getting around North Wales by bus and train</h2>
-<p>North Wales has useful coastal bus and rail links, plus longer-distance services into Eryri and the Dee Valley. Use the official links below for the latest routes, timetables, fares and disruption notices.</p>
-<div class="transport-grid">
-<div class="transport" style="border:2px solid #16805d;background:#eef8f3">
-<h3>⭐ Featured coast route: Arriva 12</h3>
-<p><strong>Explore the North Wales coast without the car.</strong> The Arriva 12 links Rhyl, Kinmel Bay, Towyn, Abergele, Colwyn Bay and Llandudno.</p>
-<ul>
-<li><strong>Every 12 minutes</strong> during the day.</li>
-<li><strong>Every 10 minutes</strong> during the summer holidays.</li>
-</ul>
-<p><strong>Save with Arriva day tickets:</strong></p>
-<ul>
-<li>Adult Day Saver: <strong>£7.10</strong></li>
-<li>Family Day Saver: <strong>£14</strong> for up to 2 adults and 3 children aged 5 to under 16.</li>
-</ul>
-<p class="small">Ticket prices, valid areas and service frequencies can change. Check the latest Arriva information before travelling. Day tickets are subject to their stated operator and zone restrictions.</p>
-<a href="https://www.arrivabus.co.uk/" target="_blank" rel="noopener">Arriva tickets and travel information ↗</a><br>
-<a href="https://www.arrivabus.co.uk/locations/wales" target="_blank" rel="noopener">Arriva Wales routes and updates ↗</a>
-</div>
-<div class="transport">
-<h3>🚌 Local buses and the 1bws ticket</h3>
-<p>The <strong>1bws</strong> ticket is valid on almost all local bus services across Conwy, Denbighshire, Flintshire, Gwynedd, Anglesey and Wrexham, with specific exclusions. It can be useful for exploring several towns in one day.</p>
-<ul>
-<li>Adult day: <strong>£7.50</strong></li>
-<li>Child / eligible 16–21 / concession: <strong>£3</strong></li>
-<li>Family day (up to 2 adults and 3 children): <strong>£16</strong></li>
-<li>Adult week: <strong>£32</strong>; child / eligible concession week: <strong>£22</strong></li>
-</ul>
-<p class="small">Fares checked against the official 1bws page on 28 December 2026. The ticket has exclusions, including some specialist services. Check the operator's terms before buying.</p>
-<a href="https://traws.cymru/en/1bws" target="_blank" rel="noopener">1bws ticket details and exclusions ↗</a><br>
-<a href="https://www.traveline.cymru/" target="_blank" rel="noopener">Traveline Cymru: plan a bus journey ↗</a><br>
-<a href="https://www.arrivabus.co.uk/locations/wales" target="_blank" rel="noopener">Arriva Wales routes and updates ↗</a><br>
-<a href="https://traws.cymru/" target="_blank" rel="noopener">TrawsCymru routes and tickets ↗</a>
-</div>
-<div class="transport">
-<h3>🚍 Useful regional bus connections</h3>
-<p>Examples of useful services to look up include:</p>
-<ul>
-<li><strong>North Wales coast:</strong> local services link Rhyl, Towyn, Abergele, Colwyn Bay and Llandudno. Check the current operator timetable for your travel date.</li>
-<li><strong>T10:</strong> Bangor to Corwen via Betws-y-Coed and the Eryri corridor.</li>
-<li><strong>TrawsCymru and Sherpa’r Wyddfa:</strong> connections can help visitors reach parts of Eryri. Check service days and onward connections.</li>
-</ul>
-<a href="https://traws.cymru/en/explore-eryri-trawscymru-and-sherpar-wyddfa" target="_blank" rel="noopener">TrawsCymru and Sherpa’r Wyddfa connections ↗</a><br>
-<a href="https://traws.cymru/en/1bws" target="_blank" rel="noopener">Check where 1bws is accepted ↗</a>
-</div>
-<div class="transport">
-<h3>🚆 Train travel</h3>
-<p>The North Wales Coast line connects places including Holyhead, Bangor, Llandudno Junction, Colwyn Bay, Abergele and Pensarn, Rhyl, Prestatyn, Flint and Chester. Llandudno has a branch connection at Llandudno Junction.</p>
-<a href="https://tfw.wales/plan-a-journey" target="_blank" rel="noopener">Transport for Wales journey planner and tickets ↗</a><br>
-<a href="https://qr.tfw.wales/service-status/live-arrivals-and-departures" target="_blank" rel="noopener">Live train arrivals and departures ↗</a><br>
-<a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail journey information ↗</a><br>
-<a href="https://traws.cymru/en/maps/67" target="_blank" rel="noopener">Rail and bus network map ↗</a>
-</div>
-<div class="transport">
-<h3>🧭 Plan the whole journey</h3>
-<p>Check the complete trip, including the walk between the stop or station and the attraction. Rural attractions may need an additional bus, taxi or longer walk.</p>
-<a href="https://www.traveline.cymru/" target="_blank" rel="noopener">Traveline Cymru journey planner ↗</a><br>
-<a href="https://tfw.wales/plan-a-journey" target="_blank" rel="noopener">Plan a rail journey with TfW ↗</a>
-</div>
-</div>
-<p class="notice"><strong>Before you travel:</strong> check the return journey, service days, accessibility, bike or pushchair arrangements and any seasonal timetable. This website does not calculate live public-transport itineraries or guarantee that a specific attraction is reachable by bus or train on your chosen day.</p>
-</section>
-
-<section class="panel">
-<h2>For local businesses</h2>
-<p>Run a family attraction, activity, accommodation or visitor service in North Wales? Discover North Wales is being developed as a practical guide for visitors. Business listing and partnership options will be added as the project grows.</p>
-<p class="small">This is an independent visitor guide. Please check details directly with each attraction or transport operator.</p>
-</section>
-</main>
-<footer>Discover North Wales · Your perfect day out starts here.</footer>
+<div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="anglesey">Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
+<div><label for="type">What would you like?</label><select id="type"><option value="all">Anything</option><option value="funfair">Funfairs &amp; amusements</option><option value="softplay">Soft play &amp; indoor play</option><option value="indoor">Rainy-day attractions</option><option value="beach">Beaches &amp; outdoors</option><option value="nature">Nature &amp; animals</option><option value="history">Castles &amp; heritage</option><option value="adventure">Adventure &amp; family parks</option><option value="railway">Trains &amp; transport</option></select></div>
+<div><label for="budget">Budget</label><select id="budget"><option value="all">Any budget</option><option value="free">Free activities</option><option value="paid">Paid attractions okay</option></select></div>
+<div><label for="weather">Weather</label><select id="weather"><option value="all">Any weather</option><option value="wet">Rainy day / indoors</option><option value="dry">Dry day / outdoors</option></select></div>
+</div><div class="actions"><button class="btn" id="plan" type="button">Show my day-out ideas →</button><button class="btn dark" id="surprise" type="button">Surprise me! ✨</button></div><p id="status" class="muted" aria-live="polite">Choose your preferences to find ideas.</p></section>
+<section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Explore more than 50 ideas across the region. Check opening dates, prices, age/height limits and availability with each attraction before travelling. Seasonal funfairs may close outside their operating season.</p><div class="cards" id="results"></div></section>
+<section class="panel" id="travel"><h2>Getting around North Wales</h2><div class="note"><strong>Arriva 12 coast route:</strong> The user-provided service frequency is every 12 minutes during the day and every 10 minutes during the summer holidays. Check Arriva for live service information. Ticket prices and zones can change.</div><p><strong>Useful travel links</strong></p><div class="links"><a href="https://www.arrivabus.co.uk/locations/wales" target="_blank">Arriva Wales ↗</a><a href="https://www.traveline.cymru/" target="_blank">Traveline Cymru ↗</a><a href="https://traws.cymru/en/1bws" target="_blank">1bws tickets ↗</a><a href="https://tfw.wales/plan-a-journey" target="_blank">Train journey planner ↗</a><a href="https://qr.tfw.wales/service-status/live-arrivals-and-departures" target="_blank">Live train updates ↗</a></div></section>
+<section class="panel"><h2>Photo credits</h2><p class="muted">Rhyl Promenade: Joe Blundell, CC BY-SA 3.0. Yr Wyddfa: Hefin Owen, CC BY-SA 2.0. Conwy Castle: Nilfanion, CC BY-SA 4.0. Images via Wikimedia Commons. Links open each image's source page for licence details.</p>
+<div class="links"><a href="https://commons.wikimedia.org/wiki/File:Rhyl_Promenade_-_panoramio.jpg" target="_blank">Rhyl image source ↗</a><a href="https://commons.wikimedia.org/wiki/File:Yr_Wyddfa_%E2%80%93_Snowdon.jpg" target="_blank">Yr Wyddfa image source ↗</a><a href="https://commons.wikimedia.org/wiki/File:Conwy_Castle_(8004).jpg" target="_blank">Conwy Castle image source ↗</a></div></section>
+</main><footer>Discover North Wales · Your perfect day out starts here.</footer>
 <script>
-const places = [
- {name:"Kinmel Bay Beach & Promenade",area:"coast",kind:["beach","play"],cost:"free",ages:["family","toddler","children","teens","adults"],weather:["sun"],desc:"A simple seaside outing for sandcastles, fresh air, a promenade stroll and beach games. Check tide times and local beach notices.",link:"https://www.visitconwy.org.uk/"},
- {name:"Kinmel Dunes Local Nature Reserve",area:"coast",kind:["nature","active"],cost:"free",ages:["family","children","teens","adults"],weather:["sun"],desc:"Explore the coastal dunes and look out for wildlife. Stick to marked paths and take care around soft sand.",link:"https://www.visitconwy.org.uk/"},
- {name:"Chester Avenue Play Area, Kinmel Bay",area:"coast",kind:["play"],cost:"free",ages:["toddler","children","family"],weather:["sun"],desc:"A local outdoor play stop for younger children. Facilities and equipment can change, so check on arrival.",link:"https://www.conwy.gov.uk/"},
- {name:"Rhyl Beach & Promenade",area:"coast",kind:["beach","play"],cost:"free",ages:["family","toddler","children","teens","adults"],weather:["sun"],desc:"A classic seaside day with beach games, a promenade walk and nearby places to take a break. Check bathing and beach safety notices.",link:"https://www.visitwales.com/destinations/north-wales/have-fun-north-wales-coast"},
- {name:"Marine Lake & Rhyl Miniature Railway",area:"coast",kind:["play","active"],cost:"mixed",ages:["family","toddler","children","teens","adults"],weather:["sun"],desc:"Combine a waterside stroll and wildlife spotting with the miniature railway. The train ride is a paid activity; check running days before travelling.",link:"https://rhylminiaturerailway.co.uk/"},
- {name:"Rhyl Museum",area:"coast",kind:["history","indoor"],cost:"free",ages:["family","children","teens","adults"],weather:["rain","sun"],desc:"A free indoor stop inside Rhyl Library, with local stories and exhibits about the area's seaside history. Check opening times before visiting.",link:"https://www.denbighshire.gov.uk/"},
- {name:"Rhyl Library children's area",area:"coast",kind:["indoor","play"],cost:"free",ages:["family","toddler","children"],weather:["rain"],desc:"A free, quiet indoor stop with children's books and family-friendly library activities on selected days. Check opening hours and the council events listing before visiting.",link:"https://www.denbighshire.gov.uk/en/leisure-and-tourism/libraries/rhyl.aspx"},
- {name:"Prestatyn Library",area:"coast",kind:["indoor","play"],cost:"free",ages:["family","toddler","children","teens"],weather:["rain"],desc:"A free indoor option with a children's section and library services. Family sessions may run on selected dates, so check opening times and events first.",link:"https://www.denbighshire.gov.uk/"},
- {name:"Kinmel Bay Library",area:"coast",kind:["indoor","play"],cost:"free",ages:["family","toddler","children"],weather:["rain"],desc:"A small community library for a relaxed, free rainy-day stop. Opening hours are limited and can vary, so check before travelling.",link:"https://www.conwy.gov.uk/"},
- {name:"Abergele Library",area:"coast",kind:["indoor","play"],cost:"free",ages:["family","toddler","children","teens"],weather:["rain"],desc:"A free indoor library stop with children's books and occasional activities. Check the current opening hours and programme before setting off.",link:"https://www.conwy.gov.uk/"},
- {name:"Oriel Colwyn photography gallery",area:"coast",kind:["indoor","history"],cost:"free",ages:["family","children","teens","adults"],weather:["rain"],desc:"A free photography gallery inside Theatr Colwyn, with changing exhibitions. Check the current exhibition and access arrangements before making a special trip.",link:"https://www.theatrcolwyn.co.uk/"},
- {name:"Wonderland Soft Play, Rhyl",area:"coast",kind:["indoor","play"],cost:"paid",ages:["toddler","children","family"],weather:["rain"],desc:"Indoor soft play at Corner Café on Rhyl seafront, a handy rainy-day option for younger children. The local family guide describes it as suitable from walking age to around 12 years, subject to height and venue rules. Check current sessions, prices and opening times before visiting.",link:"https://wonderlandsoftplay.com/"},
- {name:"SC2 Rhyl",area:"coast",kind:["indoor","play","active"],cost:"paid",ages:["family","children","teens"],weather:["rain"],desc:"Indoor waterpark, soft play and active attractions make this a useful wet-weather option. Check age/height rules, session times and ticket prices.",link:"https://www.sc2rhyl.co.uk/"},
- {name:"Scala Cinema & Arts Centre, Prestatyn",area:"coast",kind:["indoor","history"],cost:"paid",ages:["family","children","teens","adults"],weather:["rain"],desc:"A sheltered rainy-day choice for films and arts events. Check the programme and family screenings.",link:"https://www.scalaprestatyn.co.uk/"},
- {name:"Ffrith Beach Fun Parc, Prestatyn",area:"coast",kind:["indoor","play","active"],cost:"mixed",ages:["family","toddler","children","teens"],weather:["rain","sun"],desc:"A mix of beach access and family activities, including indoor options. Some activities are paid; check what's operating before travelling.",link:"https://ffrithbeach.co.uk/"},
- {name:"Coed y Morfa, Prestatyn",area:"coast",kind:["nature","active"],cost:"free",ages:["family","toddler","children","teens","adults"],weather:["sun"],desc:"A gentle woodland and nature walk with space to explore. Some smaller paths may be uneven; the main routes are generally easier for buggies.",link:"https://www.denbighshire.gov.uk/"},
- {name:"Prestatyn Central Beach",area:"coast",kind:["beach","active"],cost:"free",ages:["family","toddler","children","teens","adults"],weather:["sun"],desc:"A wide sandy beach and promenade for sandcastles, walking, cycling and seaside time. Check tide and local safety information.",link:"https://www.visitwales.com/destinations/north-wales/have-fun-north-wales-coast"},
- {name:"Knightly's Fun Park, Towyn",area:"coast",kind:["play","active"],cost:"mixed",ages:["family","toddler","children","teens"],weather:["sun"],desc:"Free entry to the funfair, with payment for rides and other activities. Seasonal and weather-dependent, so check opening dates before setting off.",link:"https://www.knightlysfunpark.co.uk/"}
+const places=[
+["Knightly's Fun Park, Towyn","coast","funfair","paid","dry","Free entry; pay for rides. Family rides, thrill rides, arcade and food outlets. Seasonal and weather-dependent.","https://www.knightlysfunpark.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Funland at Tir Prince, Towyn","coast","funfair","paid","dry","Traditional fairground rides for little children and thrill seekers, plus games and food kiosks. Check seasonal opening.","https://www.tirprince.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Rhyl Family Funfair","coast","funfair","paid","dry","Traditional seaside rides and amusements. Check current operating status and opening times.","https://www.google.com/maps/search/?api=1&query=Rhyl+Family+Funfair","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["FunFairGolf, Towyn","coast","adventure","paid","dry","Funfair-themed crazy golf for a family challenge. Check current opening times.","https://www.google.com/maps/search/?api=1&query=FunFairGolf+Towyn","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Wonderland Soft Play, Rhyl","coast","softplay","paid","wet","Indoor soft play for younger children. Check age guidance, sessions, prices and opening times before visiting.","https://www.google.com/maps/search/?api=1&query=Wonderland+Soft+Play+Rhyl","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["SC2 Rhyl","coast","indoor","paid","wet","Indoor waterpark and family attractions. Check sessions, height rules and ticket prices.","https://www.sc2rhyl.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Rhyl Museum","coast","indoor","free","wet","Free local history stop. Check current opening times and visitor arrangements.","https://www.denbighshire.gov.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Rhyl Beach & Promenade","coast","beach","free","dry","Sandy beach, promenade strolls and seaside views. Check tide times and beach safety notices.","https://www.visitwales.com/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Kinmel Bay Beach","coast","beach","free","dry","A relaxed beach day for sandcastles, fresh air and coastal walks. Check tide times.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Kinmel Dunes Nature Reserve","coast","nature","free","dry","Coastal dunes and wildlife. Keep to paths and take care on soft sand.","https://www.conwy.gov.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Marine Lake & Miniature Railway, Rhyl","coast","railway","paid","dry","Waterside walk and miniature railway. Check operating days and fares.","https://rhylminiaturerailway.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Ffrith Beach Fun Parc, Prestatyn","coast","adventure","paid","all","Beachside family activities and indoor options. Check which attractions are operating.","https://ffrithbeach.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Scala Cinema & Arts Centre, Prestatyn","coast","indoor","paid","wet","Films and arts events make a useful rainy-day option. Check listings.","https://www.scalaprestatyn.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Prestatyn Beach","coast","beach","free","dry","Wide sandy beach and coastal walking. Check local safety information.","https://www.visitwales.com/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Abergele Beach & Pensarn","coast","beach","free","dry","Coastal walks and open beach views. Check tide and access information.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Welsh Mountain Zoo, Colwyn Bay","conwy","nature","paid","all","Family zoo with animals and coastal views. Check admission and opening times.","https://www.welshmountainzoo.org/","https://commons.wikimedia.org/wiki/Special:FilePath/Colwyn%20Bay%20-%20Flickr%20-%20Terry%20Kearney.jpg"],
+["RSPB Conwy Nature Reserve","conwy","nature","paid","all","Wildlife watching, trails and visitor facilities. Check entry and current facilities.","https://www.rspb.org.uk/days-out/reserves/conwy/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Conwy Castle","conwy","history","paid","dry","Explore the medieval castle and enjoy views over Conwy. Check Cadw opening times.","https://cadw.gov.wales/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Llandudno Promenade","conwy","beach","free","dry","Classic seaside promenade and views across the bay.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Great Orme Tramway","conwy","railway","paid","dry","Historic tramway with panoramic views. Check operating dates and fares.","https://www.greatormetramway.com/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Bodnant Garden","conwy","nature","paid","dry","Gardens, woodland paths and seasonal colour. Check opening and admission.","https://www.nationaltrust.org.uk/visit/wales/bodnant-garden","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Colwyn Bay Beach","conwy","beach","free","dry","Seaside beach for walks and family time. Check local notices.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Colwyn%20Bay%20-%20Flickr%20-%20Terry%20Kearney.jpg"],
+["GreenWood Family Park","anglesey","adventure","paid","dry","Family adventure park with rides and activities. Check seasonal opening and tickets.","https://greenwoodfamilypark.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Anglesey Sea Zoo","anglesey","nature","paid","wet","Aquarium and marine-life attraction. Check current visitor information.","https://www.angleseyseazoo.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Newborough Beach & Forest","anglesey","beach","free","dry","Beach, forest walks and views towards Eryri. Check parking and nature-reserve guidance.","https://www.visitanglesey.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Yr Wyddfa / Snowdon","eryri","adventure","free","dry","Mountain walks for prepared visitors. Check official mountain conditions, route difficulty and weather before setting out.","https://eryri.gov.wales/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Snowdon Mountain Railway","eryri","railway","paid","dry","Scenic mountain railway from Llanberis. Services are seasonal and weather-dependent; check availability.","https://snowdonrailway.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Llanberis Lake Railway","eryri","railway","paid","dry","Heritage railway beside the lake with mountain scenery. Check timetable and fares.","https://www.lake-railway.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["National Slate Museum, Llanberis","eryri","history","free","wet","Explore Welsh slate heritage. Check current opening and visitor arrangements.","https://museum.wales/slate/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Zip World Llechwedd","eryri","adventure","paid","wet","Underground and outdoor adventure experiences. Check age, height and booking requirements.","https://www.zipworld.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Greenfield Valley Heritage Park","inland","history","paid","dry","Heritage buildings, woodland and open spaces. Check seasonal opening.","https://greenfieldvalley.com/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Pontcysyllte Aqueduct","inland","history","free","dry","Spectacular World Heritage canal aqueduct and countryside views. Take care near water and heights.","https://www.pontcysyllte-aqueduct.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Chirk Castle","inland","history","paid","dry","Historic castle, gardens and parkland. Check National Trust opening times.","https://www.nationaltrust.org.uk/visit/wales/chirk-castle","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Erddig","inland","history","paid","dry","National Trust house, gardens and parkland near Wrexham. Check opening times.","https://www.nationaltrust.org.uk/visit/wales/erddig","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Palace Fun Centre, Rhyl","coast","indoor","paid","wet","Indoor family entertainment including arcade games and play activities. Check which attractions are currently operating, age limits and prices.","https://www.google.com/maps/search/?api=1&query=Palace+Fun+Centre+Rhyl","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Nova Prestatyn","coast","softplay","paid","wet","Seafront leisure centre with swimming and indoor adventure play. Check pool sessions, play availability and admission before visiting.","https://www.novaprestatyn.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Manorafon Farm Park, Abergele","coast","nature","paid","all","Farm animals, animal encounters, soft play and outdoor activities. The farm park website currently says it is closed until Easter 2027; check its latest opening announcement before planning a visit.","https://www.manorafon-farm-park.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Gwrych Castle, Abergele","coast","history","paid","dry","Explore the castle visitor route, gardens and historic interiors. Hillside paths are steep and uneven; check accessibility and book ahead. Current visitor information lists a 10am–5pm route, last admission 4pm.","https://www.gwrychcastle.co.uk/visit/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Drift Park, Rhyl","coast","outdoor","free","dry","Seafront family park with play features, gardens and mini-golf nearby. Check current facilities; water-play features may be seasonal or subject to change.","https://www.denbighshire.gov.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Marsh Tracks, Rhyl","coast","adventure","free","dry","Cycling facility with a public mountain-bike skills track. BMX sessions and other track access may have separate arrangements; check before travelling.","https://www.marshtracks.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Gronant Dunes","coast","nature","free","dry","Coastal dunes, wildlife and viewpoints between Prestatyn and Gronant. Sandy paths can be difficult for pushchairs; keep to marked routes and respect seasonal bird protections.","https://www.denbighshire.gov.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Talacre Beach & Point of Ayr Lighthouse","inland","beach","free","dry","Wide sandy beach and lighthouse views. Check tide times, weather and local safety advice before walking out across the sands.","https://www.visitflintshire.com/","https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg"],
+["Llandudno Pier","conwy","indoor","paid","all","Traditional seaside pier with amusements, food kiosks and sea views. Individual attractions and opening times vary.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Bodafon Farm Park, Llandudno","conwy","nature","paid","dry","Family farm park with animals and outdoor activities. Check seasonal opening, facilities and admission.","https://www.bodafonfarmpark.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Pili Palas Nature World, Anglesey","anglesey","nature","paid","wet","Indoor and outdoor animal attraction with butterflies and family exhibits. Check current opening times and ticket information.","https://www.pilipalas.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Beaumaris Castle","anglesey","history","paid","dry","Explore the famous unfinished medieval castle on Anglesey. Check Cadw opening times and admission.","https://cadw.gov.wales/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Caernarfon Castle","eryri","history","paid","dry","A major historic fortress on the Menai Strait and a memorable family heritage visit. Check Cadw opening times and admission.","https://cadw.gov.wales/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Zip World Fforest, Betws-y-Coed","eryri","adventure","paid","dry","Forest-based adventure activities for different ages. Age, height and weight restrictions apply; check activity details and book ahead.","https://www.zipworld.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"],
+["Llandudno Cable Car","conwy","railway","paid","dry","Scenic cable-car ride over the Great Orme when operating. Weather can affect service; check live operating status and tickets.","https://www.visitconwy.org.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg"],
+["Welsh Mountain Zoo","conwy","nature","paid","all","Meet animals and enjoy coastal views at this family zoo. Check opening times, animal experiences and ticket prices.","https://www.welshmountainzoo.org/","https://commons.wikimedia.org/wiki/Special:FilePath/Colwyn%20Bay%20-%20Flickr%20-%20Terry%20Kearney.jpg"],
+["Anglesey Sea Zoo","anglesey","nature","paid","wet","Discover marine life in indoor aquarium displays. Check current opening arrangements and admission.","https://www.angleseyseazoo.co.uk/","https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg"]
 ];
-function runDayPlanner(){
- const a=document.getElementById('area').value;
- const b=document.getElementById('budget').value;
- const k=document.getElementById('interest').value;
- const g=document.getElementById('group').value;
- const w=document.getElementById('weather').value;
- let list=places.filter(p=>
-  (a==='all'||p.area===a) &&
-  (k==='all'||p.kind.includes(k)) &&
-  (g==='family'||p.ages.includes(g)) &&
-  (w==='any'||p.weather.includes(w)) &&
-  (b!=='free'||p.cost==='free')
- );
- if(!list.length){
-  document.getElementById('suggestions').innerHTML='<h3 style="margin-top:20px">No exact match found</h3><p>There may not be a free activity matching every choice. Try changing the age group, choosing any weather, or allowing paid activities. You can also use Surprise me for a fresh idea.</p>';
-  return;
- }
- const cards=list.slice(0,6).map((p,i)=>`<article class="place"><span class="tag">${p.cost==='free'?'Free activity':p.cost==='paid'?'Paid activity':'Free entry / paid options'}</span><h3>${p.name}</h3><p>${p.desc}</p><p class="small">Check current details before travelling.</p><a href="${p.link}" target="_blank" rel="noopener">Check visitor information ↗</a></article>`).join('');
- document.getElementById('suggestions').innerHTML=`<h3 style="margin-top:20px">Ideas for your day out</h3><p class="small">Showing ${list.length} matching ideas. Start with the ones closest to where you're staying.</p><div class="results">${cards}</div>`;
-}
-function surpriseDay(){
- const a=document.getElementById('area').value;
- const b=document.getElementById('budget').value;
- const k=document.getElementById('interest').value;
- const g=document.getElementById('group').value;
- const w=document.getElementById('weather').value;
- let list=places.filter(p=>
-  (a==='all'||p.area===a) &&
-  (k==='all'||p.kind.includes(k)) &&
-  (g==='family'||p.ages.includes(g)) &&
-  (w==='any'||p.weather.includes(w)) &&
-  (b!=='free'||p.cost==='free')
- );
- if(!list.length){
-  document.getElementById('suggestions').innerHTML='<h3 style="margin-top:20px">No surprise match this time</h3><p>Try Any budget or Any weather, then tap Surprise me again.</p>';
-  return;
- }
- const p=list[Math.floor(Math.random()*list.length)];
- document.getElementById('suggestions').innerHTML=`<h3 style="margin-top:20px">✨ Your surprise day-out idea</h3><div class="results"><article class="place"><span class="tag">${p.cost==='free'?'Free activity':p.cost==='paid'?'Paid activity':'Free entry / paid options'}</span><h3>${p.name}</h3><p>${p.desc}</p><a href="${p.link}" target="_blank" rel="noopener">Check visitor information ↗</a></article></div>`;
-}
-document.addEventListener('DOMContentLoaded', function(){
- const plannerButton = document.getElementById('planDayButton');
- const surpriseButton = document.getElementById('surpriseDayButton');
- if(plannerButton) plannerButton.addEventListener('click', runDayPlanner);
- if(surpriseButton) surpriseButton.addEventListener('click', surpriseDay);
-});
-</script>
-</body></html>
+function draw(list){const root=document.getElementById("results");root.innerHTML=list.map(p=>`<article class="card"><img loading="lazy" src="${p[7]}" alt="${p[0]} photograph" onerror="this.style.display='none'"><div class="cardbody"><span class="tag">${p[3]==="free"?"Free":p[3]==="paid"?"Paid":"Mixed cost"}</span><h3>${p[0]}</h3><p>${p[5]}</p><a href="${p[6]}" target="_blank" rel="noopener">Official information / visitor details ↗</a></div></article>`).join("");}
+function plan(){let a=document.getElementById("area").value,t=document.getElementById("type").value,b=document.getElementById("budget").value,w=document.getElementById("weather").value;
+let found=places.filter(p=>(a==="all"||p[1]===a)&&(t==="all"||p[2]===t)&&(b==="all"||b==="free"&&p[3]==="free"||b==="paid")&&(w==="all"||w==="wet"&&p[4]==="wet"||w==="dry"&&p[4]==="dry"||p[4]==="all"));
+draw(found);document.getElementById("status").textContent=found.length?`Found ${found.length} ideas matching your choices.`:"No exact matches. Try Any area, Any weather or Any activity to see more options.";document.getElementById("attractions").scrollIntoView({behavior:"smooth"});}
+document.getElementById("plan").addEventListener("click",plan);
+document.getElementById("surprise").addEventListener("click",()=>{const p=places[Math.floor(Math.random()*places.length)];document.getElementById("area").value=p[1];document.getElementById("type").value=p[2];document.getElementById("budget").value="all";document.getElementById("weather").value="all";plan();});
+draw(places);
+</script></body></html>
