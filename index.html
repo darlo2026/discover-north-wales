@@ -34,10 +34,52 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 .route-card p{font-size:14px;margin:5px 0;color:#46525a}
 .route-card a{color:var(--green);font-weight:750;font-size:14px}
 .warning{background:#fff6df;border-left:4px solid #d39b25;padding:12px 14px;border-radius:8px;margin-top:14px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:14px}
+.feature{background:#f7faf8;border:1px solid var(--line);border-radius:14px;padding:16px}
+.feature h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.feature p{margin:0;color:#46525a;font-size:14px}
+.founder{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center}
+.founder-mark{background:var(--navy);color:white;border-radius:15px;padding:20px}
+.founder-mark strong{display:block;color:var(--mint);font-size:13px;letter-spacing:1.5px}
+.founder-mark span{display:block;font-size:23px;font-weight:850;line-height:1.15;margin-top:8px}
+.partner-panel{background:var(--navy);color:white;border:0}
+.partner-panel h2{color:white}.partner-panel p{color:#e2eee9}.partner-panel .feature{background:#ffffff12;border-color:#ffffff35}.partner-panel .feature h3{color:var(--mint)}.partner-panel .feature p{color:#edf5f1}
+.partner-panel .btn{display:inline-block;margin-top:14px}
+.partner-compact{padding:16px 18px;margin-top:18px;margin-bottom:14px}
+.partner-compact h2{font-size:19px;margin-bottom:7px}
+.partner-compact p{font-size:13px;line-height:1.45;margin:7px 0}
+.partner-compact .feature-grid{gap:10px}
+.partner-compact .feature{padding:11px}
+.partner-compact .feature h3{font-size:14px;margin:0 0 4px}
+.partner-compact .feature p{font-size:12px;margin:0}
+.partner-compact .btn{font-size:13px;padding:9px 13px;margin-top:8px}
+
+@media(max-width:650px){.founder{grid-template-columns:1fr}}
+
+.route-compact{padding:12px 15px;margin-bottom:14px}
+.route-compact h2{font-size:19px;margin-bottom:5px}
+.route-compact>p.muted{font-size:12px;line-height:1.35;margin:4px 0 7px}
+.route-compact .route-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.route-compact .route-card{padding:8px 10px;border-radius:9px}
+.route-compact .route-card h3{font-size:14px;margin-bottom:3px}
+.route-compact .route-card p{font-size:11px;line-height:1.3;margin:3px 0 5px}
+.route-compact .route-card a{font-size:11px;line-height:1.25}
+.route-compact .warning{font-size:11px;line-height:1.35;padding:8px 10px;margin-top:8px}
+.route-compact>.links{font-size:11px;gap:8px;margin-top:7px}
+@media(max-width:650px){.route-compact .route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about-compact{padding:13px 16px;margin-top:4px;margin-bottom:14px}
+.about-compact h2{font-size:18px;margin-bottom:6px}
+.about-compact .founder{grid-template-columns:1.6fr 1fr;gap:12px}
+.about-compact p{font-size:12px;line-height:1.4;margin:5px 0}
+.about-compact .founder-mark{padding:12px;border-radius:11px}
+.about-compact .founder-mark strong{font-size:10px;letter-spacing:1px}
+.about-compact .founder-mark span{font-size:16px;margin-top:5px}
+.about-compact a{font-size:12px}
+@media(max-width:650px){.about-compact .founder{grid-template-columns:1fr 115px;align-items:start}.about-compact .founder-mark span{font-size:14px}}
 </style></head><body>
 <header><div class="wrap"><div class="kicker">FAMILY FUN WALES</div><h1>Your perfect day out starts here.</h1>
 <p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a></nav>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#partners">For businesses</a></nav>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
@@ -46,14 +88,18 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 <main class="wrap">
 <section class="panel" id="planner"><h2>Plan your day out</h2><p class="muted">Choose an area, budget and type of activity. The planner will show matching ideas from our growing directory.</p>
 <div class="filters">
-<div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="anglesey">Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
+<div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="pwllheli">Pwllheli &amp; Llŷn Peninsula</option><option value="caernarfon">Caernarfon</option><option value="beaumaris">Beaumaris &amp; Anglesey</option><option value="barmouth">Barmouth</option><option value="mold">Mold &amp; Clwydian Range</option><option value="wrexham">Wrexham</option><option value="anglesey">Rest of Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
 <div><label for="type">What would you like?</label><select id="type"><option value="all">Anything</option><option value="funfair">Funfairs &amp; amusements</option><option value="softplay">Soft play &amp; indoor play</option><option value="indoor">Rainy-day attractions</option><option value="beach">Beaches &amp; outdoors</option><option value="nature">Nature &amp; animals</option><option value="history">Castles &amp; heritage</option><option value="adventure">Adventure &amp; family parks</option><option value="railway">Trains &amp; transport</option></select></div>
 <div><label for="budget">Budget</label><select id="budget"><option value="all">Any budget</option><option value="free">Free activities</option><option value="paid">Paid attractions okay</option></select></div>
 <div><label for="weather">Weather</label><select id="weather"><option value="all">Any weather</option><option value="wet">Rainy day / indoors</option><option value="dry">Dry day / outdoors</option></select></div>
 </div><div class="actions"><button class="btn" id="plan" type="button">Show my day-out ideas →</button><button class="btn dark" id="surprise" type="button">Surprise me! ✨</button></div><p id="status" class="muted" aria-live="polite">Choose your preferences to find ideas.</p></section>
-<section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Explore family attractions across the region. Check opening dates, prices, age/height limits and availability with each attraction before travelling.</p><div class="cards" id="results"></div></section>
+<section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Explore family attractions across the region. Check opening dates, prices, age/height limits and availability with each attraction before travelling. Where we have a relevant attraction photo, it is shown on the listing; otherwise use the visitor-photo and review link to see current pictures.</p><div class="cards" id="results"></div></section>
 
-<section class="panel" id="eryri-routes">
+
+
+
+
+<section class="panel route-compact" id="eryri-routes">
 <h2>Walking routes up Yr Wyddfa</h2>
 <p class="muted">There are six main routes to the summit. Eryri National Park grades all six as hard/strenuous. These are serious mountain walks, not casual family strolls.</p>
 <div class="route-grid">
@@ -70,6 +116,23 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 
 <section class="panel" id="travel"><h2>Getting around North Wales</h2><div class="note"><strong>Arriva 12 coast route:</strong> The user-provided service frequency is every 12 minutes during the day and every 10 minutes during the summer holidays. Check Arriva for live service information. Ticket prices and zones can change.</div><p><strong>Useful travel links</strong></p><div class="links"><a href="https://www.arrivabus.co.uk/locations/wales" target="_blank">Arriva Wales ↗</a><a href="https://www.traveline.cymru/" target="_blank">Traveline Cymru ↗</a><a href="https://traws.cymru/en/1bws" target="_blank">1bws tickets ↗</a><a href="https://tfw.wales/plan-a-journey" target="_blank">Train journey planner ↗</a></div></section>
 <section class="panel credits-panel"><h2>Photo credits</h2><p class="muted">Rhyl Promenade: Joe Blundell, CC BY-SA 3.0. Yr Wyddfa: Hefin Owen, CC BY-SA 2.0. Conwy Castle: Nilfanion, CC BY-SA 4.0. Images via Wikimedia Commons.</p></section>
+<section class="panel partner-panel partner-compact" id="partners"><h2>Partner with Family Fun Wales</h2>
+<p>Do you run a holiday park, family attraction or local activity in North Wales? Help your guests discover more of what the region has to offer.</p>
+<div class="feature-grid">
+<div class="feature"><h3>Be discovered</h3><p>Put your attraction or business in front of families looking for things to do during their North Wales stay.</p></div>
+<div class="feature"><h3>Direct visitors to you</h3><p>Listings can include a description and a direct link to your official website, so visitors can check details and book with you.</p></div>
+<div class="feature"><h3>Try it free for 30 days</h3><p>We're offering a limited number of local businesses a free 30-day featured listing, with no cost or obligation during the trial.</p></div>
+</div>
+<p>If you'd like to discuss a listing, please get in touch with Paul Darlington, founder of Family Fun Wales.</p>
+<p><strong>Email:</strong> <a href="mailto:pdarlo2013@gmail.com">pdarlo2013@gmail.com</a></p>
+<a class="btn" href="mailto:pdarlo2013@gmail.com?subject=Family%20Fun%20Wales%20business%20enquiry">Email Family Fun Wales ↗</a>
+</section>
+
+<section class="panel about-compact" id="about"><h2>Local knowledge. Family adventures.</h2>
+<div class="founder"><div><p>Hi, I'm <strong>Paul Darlington</strong>, founder of Family Fun Wales. I live in <strong>Kinmel Bay</strong> and created this guide to help local families and visitors find enjoyable days out across North Wales.</p>
+<p class="muted">From seaside attractions around Rhyl and Towyn to rainy-day activities, wildlife, castles and adventures in Eryri, the aim is simple: make it easier to find a day out everyone can enjoy.</p>
+<p class="muted">Family Fun Wales is an independent local guide. Always check attraction websites for the latest opening times, prices and booking information before travelling.</p><p><strong>Contact Paul:</strong> <a href="mailto:pdarlo2013@gmail.com">pdarlo2013@gmail.com</a></p></div>
+<div class="founder-mark"><strong>FAMILY FUN WALES</strong><span>Your perfect day out starts here.</span></div></div></section>
 </main><footer>Family Fun Wales · Your perfect day out starts here.</footer>
 <script>
 "use strict";
@@ -97,7 +160,7 @@ const places = [
 {name:"Great Orme Tramway",area:"conwy",type:"railway",cost:"paid",weather:"dry",description:"Historic tramway with panoramic views. Check operating dates and fares.",url:"https://www.greatormetramway.com/",image:""},
 {name:"Bodnant Garden",area:"conwy",type:"nature",cost:"paid",weather:"dry",description:"Gardens, woodland paths and seasonal colour. Check opening and admission.",url:"https://www.nationaltrust.org.uk/visit/wales/bodnant-garden",image:""},
 {name:"Colwyn Bay Beach",area:"conwy",type:"beach",cost:"free",weather:"dry",description:"Seaside beach for walks and family time. Check local notices.",url:"https://www.visitconwy.org.uk/",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Colwyn%20Bay%20-%20Flickr%20-%20Terry%20Kearney.jpg"},
-{name:"GreenWood Family Park",area:"anglesey",type:"adventure",cost:"paid",weather:"dry",description:"Family adventure park with rides and activities. Check seasonal opening and tickets.",url:"https://greenwoodfamilypark.co.uk/",image:""},
+{name:"GreenWood Family Park",area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Family adventure park with rides and activities. Check seasonal opening and tickets.",url:"https://greenwoodfamilypark.co.uk/",image:""},
 {name:"Anglesey Sea Zoo",area:"anglesey",type:"nature",cost:"paid",weather:"wet",description:"Aquarium and marine-life attraction. Check current visitor information.",url:"https://www.angleseyseazoo.co.uk/",image:""},
 {name:"Newborough Beach & Forest",area:"anglesey",type:"beach",cost:"free",weather:"dry",description:"Beach, forest walks and views towards Eryri. Check parking and nature-reserve guidance.",url:"https://www.visitanglesey.co.uk/",image:""},
 {name:"Yr Wyddfa / Snowdon",area:"eryri",type:"adventure",cost:"free",weather:"dry",description:"Mountain walks for prepared visitors. Check official mountain conditions, route difficulty and weather before setting out.",url:"https://eryri.gov.wales/",image:""},
@@ -120,8 +183,8 @@ const places = [
 {name:"Llandudno Pier",area:"conwy",type:"indoor",cost:"paid",weather:"all",description:"Traditional seaside pier with amusements, food kiosks and sea views. Individual attractions and opening times vary.",url:"https://www.visitconwy.org.uk/",image:""},
 {name:"Bodafon Farm Park, Llandudno",area:"conwy",type:"nature",cost:"paid",weather:"dry",description:"Family farm park with animals and outdoor activities. Check seasonal opening, facilities and admission.",url:"https://www.bodafonfarmpark.co.uk/",image:""},
 {name:"Pili Palas Nature World, Anglesey",area:"anglesey",type:"nature",cost:"paid",weather:"wet",description:"Indoor and outdoor animal attraction with butterflies and family exhibits. Check current opening times and ticket information.",url:"https://www.pilipalas.co.uk/",image:""},
-{name:"Beaumaris Castle",area:"anglesey",type:"history",cost:"paid",weather:"dry",description:"Explore the famous unfinished medieval castle on Anglesey. Check Cadw opening times and admission.",url:"https://cadw.gov.wales/",image:""},
-{name:"Caernarfon Castle",area:"eryri",type:"history",cost:"paid",weather:"dry",description:"A major historic fortress on the Menai Strait and a memorable family heritage visit. Check Cadw opening times and admission.",url:"https://cadw.gov.wales/",image:""},
+{name:"Beaumaris Castle",area:"beaumaris",type:"history",cost:"paid",weather:"dry",description:"Explore the famous unfinished medieval castle on Anglesey. Check Cadw opening times and admission.",url:"https://cadw.gov.wales/",image:""},
+{name:"Caernarfon Castle",area:"caernarfon",type:"history",cost:"paid",weather:"dry",description:"A major historic fortress on the Menai Strait and a memorable family heritage visit. Check Cadw opening times and admission.",url:"https://cadw.gov.wales/",image:""},
 {name:"Zip World Fforest, Betws-y-Coed",area:"eryri",type:"adventure",cost:"paid",weather:"dry",description:"Forest-based adventure activities for different ages. Age, height and weight restrictions apply; check activity details and book ahead.",url:"https://www.zipworld.co.uk/",image:""},
 {name:"Llandudno Cable Car",area:"conwy",type:"railway",cost:"paid",weather:"dry",description:"Scenic cable-car ride over the Great Orme when operating. Weather can affect service; check live operating status and tickets.",url:"https://www.visitconwy.org.uk/",image:""},
 {name:"Geo-Play, Prestatyn",area:"coast",type:"softplay",cost:"paid",weather:"wet",description:"Soft play for babies and children up to age 8, with toddler and baby zones, climbing frames, slides, trampolines, a sensory cave and café. Check session times and prices before travelling.",url:"https://www.geo-play.co.uk/",image:"https://static.wixstatic.com/media/3fb819_240519c175b146a59e99679d658fa436~mv2.jpg/v1/fit/w_1450%2Ch_700%2Cq_90%2Cenc_avif%2Cquality_auto/3fb819_240519c175b146a59e99679d658fa436~mv2.jpg"},
@@ -135,6 +198,30 @@ const places = [
 {name:"Playtime Jungle, Rhos-on-Sea",area:"conwy",type:"softplay",cost:"paid",weather:"wet",description:"Indoor soft play aimed at toddlers and preschool children, with activity areas and party options. Check current opening sessions and availability before travelling.",url:"https://www.google.com/maps/search/?api=1&query=Playtime+Jungle+Rhos+on+Sea",image:""},
 {name:"Bonkerz Fun Centre, Llandudno",area:"conwy",type:"softplay",cost:"paid",weather:"wet",description:"Castle-themed indoor soft play with climbing structures, slides and a café area for adults. Check session times, age rules and booking details before visiting.",url:"https://www.gonorthwales.co.uk/things-to-do/bonkerz-fun-centre-p363541",image:"https://eu-assets.simpleview-europe.com/gonorthwales/imageresizer/?action=ProductDetail&image=%2Fdmsimgs%2Fpic1_2117481862.jpg"},
 {name:"Presthaven Beach Resort family activities, Prestatyn",area:"coast",type:"indoor",cost:"paid",weather:"wet",description:"Holiday-park facilities include soft play, an indoor pool, climbing wall and other children's activities. Access may be limited to holiday guests or subject to availability; check with Haven before travelling.",url:"https://www.haven.com/parks/north-wales/presthaven",image:""}
+,{name:"Glasfryn Parc, near Pwllheli",area:"pwllheli",type:"adventure",cost:"paid",weather:"all",description:"Multi-activity family centre with go-karting, bowling, soft play, archery, crazy golf and seasonal watersports. Check age restrictions, activity availability and prices before booking.",url:"https://www.glasfryn.co.uk/",image:""}
+,{name:"Pwllheli Beach",area:"pwllheli",type:"beach",cost:"free",weather:"dry",description:"Wide sandy beach and seafront for family walks, sandcastles and paddling. Check tide times, seasonal lifeguard cover and local beach notices.",url:"https://tfw.wales/places/things-to-do-in/pwllheli",image:""}
+,{name:"Llanbedrog Beach",area:"pwllheli",type:"beach",cost:"paid",weather:"dry",description:"Sheltered sandy bay known for its colourful beach huts and shallow shoreline. Parking charges may apply; check National Trust visitor information and beach conditions.",url:"https://www.nationaltrust.org.uk/visit/wales/llanbedrog-beach",image:""}
+,{name:"Caernarfon Castle",area:"caernarfon",type:"history",cost:"paid",weather:"dry",description:"Explore the impressive medieval fortress and its towers, exhibitions and views over the Menai Strait. Check Cadw opening times, admission and access information.",url:"https://cadw.gov.wales/visit/places-to-visit/caernarfon-castle",image:""}
+,{name:"GreenWood Family Park",area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Woodland family adventure park with rides, play areas and outdoor activities. Seasonal operation and activity availability can vary; check tickets and opening dates.",url:"https://greenwoodfamilypark.co.uk/",image:""}
+,{name:"Gypsy Wood Family Park, Bontnewydd",area:"caernarfon",type:"nature",cost:"paid",weather:"dry",description:"Family attraction with animals, a miniature railway and woodland play. Check seasonal opening, age suitability and ticket details before travelling.",url:"https://www.gypsywood.co.uk/",image:""}
+,{name:"Parc Glynllifon",area:"caernarfon",type:"nature",cost:"paid",weather:"dry",description:"Historic parkland with woodland walks, sculptures and a children's play area. Check current opening, facilities and any admission or parking charges.",url:"https://www.parcglynllifon.co.uk/",image:""}
+,{name:"Beaumaris Castle",area:"beaumaris",type:"history",cost:"paid",weather:"dry",description:"Explore the remarkable unfinished medieval castle, moat and exhibition. Check Cadw opening times, family ticket prices and access guidance.",url:"https://cadw.gov.wales/visit/places-to-visit/beaumaris-castle",image:""}
+,{name:"Beaumaris Pier",area:"beaumaris",type:"beach",cost:"free",weather:"dry",description:"Traditional pier with views across the Menai Strait. A popular spot for a gentle stroll and family crabbing; check local conditions and any pier facilities.",url:"https://www.visitanglesey.co.uk/",image:""}
+,{name:"Seacoast Safaris, Beaumaris",area:"beaumaris",type:"adventure",cost:"paid",weather:"dry",description:"Seasonal wildlife and sightseeing boat trips around Puffin Island and the Menai Strait. Trips are weather-dependent; check sailing dates, age guidance and book ahead.",url:"https://www.seacoastsafaris.co.uk/",image:""}
+,{name:"Barmouth Beach",area:"barmouth",type:"beach",cost:"free",weather:"dry",description:"A broad sandy seaside beach with traditional family amusements in season. Check tide times, beach notices and seasonal facilities before visiting.",url:"https://www.barmouth-wales.co.uk/",image:""}
+,{name:"Barmouth Bridge",area:"barmouth",type:"beach",cost:"free",weather:"dry",description:"Iconic railway viaduct across the Mawddach Estuary, with a pedestrian walkway when open. Check current access notices and conditions before setting out.",url:"https://www.barmouth-wales.co.uk/",image:""}
+,{name:"Fairbourne Railway",area:"barmouth",type:"railway",cost:"paid",weather:"dry",description:"Narrow-gauge seaside railway offering a scenic ride near the Mawddach Estuary. Seasonal service; check operating dates, fares and any service changes.",url:"https://www.fairbournerailway.com/",image:""}
+
+,{name:"Loggerheads Country Park, near Mold",area:"mold",type:"nature",cost:"free",weather:"dry",description:"Wooded river valley, riverside paths, picnic areas and family walks. No admission charge; car parking is paid. Check visitor-centre facilities and path conditions before travelling.",url:"https://clwydianrangeanddeevalleyaonb.org.uk/article/visit-loggerheads-country-park/",image:""}
+,{name:"Theatr Clwyd, Mold",area:"mold",type:"indoor",cost:"paid",weather:"wet",description:"Regional theatre and arts centre with family shows, cinema, workshops and places to eat. Check the programme, age guidance and ticket availability.",url:"https://www.theatrclwyd.com/",image:""}
+,{name:"Mold Market",area:"mold",type:"indoor",cost:"free",weather:"all",description:"Traditional market town experience with street markets on Wednesdays and Saturdays and an indoor market during the week. Individual stalls and opening days vary.",url:"https://www.northeastwales.wales/visit-north-east-wales/flintshire/visit-mold/",image:""}
+,{name:"Moel Famau Country Park",area:"mold",type:"nature",cost:"free",weather:"dry",description:"Popular Clwydian Range walking area with routes to the Jubilee Tower and wide views. Some routes are steep and exposed; check weather, parking and route difficulty before setting out.",url:"https://www.northeastwales.wales/visit-north-east-wales/flintshire/visit-mold/",image:""}
+,{name:"Xplore! Science Discovery Centre, Wrexham",area:"wrexham",type:"indoor",cost:"paid",weather:"wet",description:"Hands-on science exhibits, family activities and a planetarium. Check session times, shows, age suitability and ticket prices before visiting.",url:"https://www.xplorescience.co.uk/",image:""}
+,{name:"Football Museum of Wales & Wrexham Museum",area:"wrexham",type:"history",cost:"free",weather:"wet",description:"Explore Welsh football heritage alongside local history displays. Check opening times and any timed-entry arrangements before travelling.",url:"https://www.thisiswrecsam.co.uk/visitwrecsam",image:""}
+,{name:"Alyn Waters Country Park, Wrexham",area:"wrexham",type:"nature",cost:"free",weather:"dry",description:"Green Flag country park with woodland and riverside walks, a visitor centre and playground on the Llay side. Car parking charges apply; check facilities and access before visiting.",url:"https://www.wrexham.gov.uk/service/parks-and-countryside/alyn-waters-country-park",image:""}
+,{name:"Tŷ Mawr Country Park, Wrexham",area:"wrexham",type:"nature",cost:"free",weather:"dry",description:"Riverside country park with walking trails, countryside views, wildlife and family-friendly outdoor exploring. Check current facilities, parking and seasonal information.",url:"https://www.wrexham.gov.uk/",image:""}
+,{name:"Stori Brymbo, Wrexham",area:"wrexham",type:"history",cost:"paid",weather:"wet",description:"Discover the area's fossil forest, industrial heritage and community stories through exhibitions and a visitor centre. Check booking, opening times and admission before visiting.",url:"https://www.storibrymbo.com/",image:""}
+
 ];
 function renderCards(list){
  const root=document.getElementById("results");
@@ -147,9 +234,6 @@ function renderCards(list){
   const title=document.createElement("h3");title.textContent=p.name;
   const desc=document.createElement("p");desc.textContent=p.description;
   const link=document.createElement("a");link.href=p.url;link.target="_blank";link.rel="noopener";link.textContent="Official information / visitor details ↗";
-  if(p.name==="Knightly's Fun Park, Towyn"){const score=document.createElement("p");score.className="rating";score.textContent="★ 3.9/5 on Tripadvisor · 524 reviews";body.appendChild(score);}
-  if(p.name==="Welsh Mountain Zoo, Colwyn Bay"){const score=document.createElement("p");score.className="rating";score.textContent="★ 3.9/5 on Tripadvisor · 2,542 reviews";body.appendChild(score);}
-  if(p.name==="SC2 Rhyl"){const score=document.createElement("p");score.className="rating";score.textContent="★ 3.9/5 on Google · about 1,180 reviews";body.appendChild(score);}
   const reviews=document.createElement("a");reviews.className="review-link";reviews.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name);reviews.target="_blank";reviews.rel="noopener";reviews.textContent="See visitor photos & Google reviews ↗";
   body.append(tag,title,desc,link,reviews);card.appendChild(body);root.appendChild(card);
  });
