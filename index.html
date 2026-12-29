@@ -5,6 +5,15 @@
 <meta name="google-site-verification" content="NlLK3Xgng-Pt90N4Pb3kzXPJzW-QLzNH97JgMym4ZvQ">
 <title>Family Fun Wales | Your perfect day out starts here</title>
 <meta name="description" content="Plan family days out across North Wales. Discover beaches, funfairs, family attractions and walking routes in Eryri.">
+<link rel="canonical" href="https://familyfunwales.co.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Family Fun Wales">
+<meta property="og:title" content="Family Fun Wales | Family days out across North Wales">
+<meta property="og:description" content="Find family attractions, events, beaches and days out across North Wales.">
+<meta property="og:url" content="https://familyfunwales.co.uk/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","email":"FamilyFunWales@icloud.com","description":"Independent family visitor guide to attractions, events and days out across North Wales."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","inLanguage":"en-GB"}</script>
 <style>
 :root{--navy:#172c3b;--mint:#b8e3d0;--paper:#f3f5f4;--ink:#29313a;--green:#17634e;--line:#dbe3df}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -89,6 +98,7 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 @media(max-width:650px){.whats-on{grid-template-columns:1fr;gap:12px;padding:16px}.whats-on h2{font-size:22px}}
 
 .events-calendar{margin:0 0 22px}
+.event-more-wrap{display:flex;justify-content:center;margin:14px 0 4px}.event-more-wrap[hidden]{display:none}.event-more-wrap .btn{min-width:190px}
 .calendar-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 .calendar-heading h2{margin:2px 0 4px}.calendar-heading p{margin:4px 0}
 .event-filters{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:16px 0 8px;align-items:end}
@@ -104,6 +114,7 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 @media(max-width:760px){.event-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.event-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.event-grid{grid-template-columns:1fr}.event-filters{grid-template-columns:1fr 1fr}.calendar-heading .btn{width:100%;text-align:center}}
 
+.town-guide-grid .feature a{display:inline-block;margin-top:10px;color:var(--green);font-weight:800;font-size:14px}.town-guide-grid .feature{min-height:150px}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCV5YJTQSS"></script>
@@ -111,7 +122,7 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 </head><body>
 <header><div class="wrap"><div class="kicker">FAMILY FUN WALES</div><h1>Your perfect day out starts here.</h1>
 <p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#whats-on">What's on</a><a class="alt" href="#partners">For businesses</a></nav>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#whats-on">What's on</a><a class="alt" href="#town-guides">Explore towns</a><a class="alt" href="businesses.html">For businesses</a></nav>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
@@ -163,9 +174,23 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
   </div>
   <p id="event-count" class="muted" aria-live="polite">Showing upcoming events.</p>
   <div id="event-results" class="event-grid"></div>
+  <div class="event-more-wrap" id="event-more-wrap" hidden><button class="btn secondary" type="button" id="event-more" aria-expanded="false">Show all events</button></div>
   <p class="event-disclaimer">Listings are curated and updated separately; this is not an automatic live feed. Expired events are hidden automatically. Dates, availability, prices and suitability can change, so confirm details with the organiser.</p>
   <div class="event-directory-links"><a href="https://www.northwalesevents.com/events/" target="_blank" rel="noopener">More family events at North Wales Events ↗</a><a href="https://www.gonorthwales.co.uk/whats-on/events" target="_blank" rel="noopener">More events at Go North Wales ↗</a></div>
 </section>
+
+<section class="panel" id="town-guides" aria-labelledby="town-guides-title">
+<h2 id="town-guides-title">Explore North Wales by area</h2>
+<p class="muted">Start with a local guide, then use the day-out planner to narrow down activities by area, budget and weather.</p>
+<div class="feature-grid town-guide-grid">
+<div class="feature"><h3>Rhyl, Towyn &amp; the coast</h3><p>Seaside rides, beaches, indoor play and family food stops along the coast.</p><a href="rhyl-towyn.html">Explore the coast guide ↗</a></div>
+<div class="feature"><h3>Conwy &amp; Llandudno</h3><p>Heritage, wildlife, promenades and family attractions around the bay.</p><a href="conwy-llandudno.html">Explore Conwy &amp; Llandudno ↗</a></div>
+<div class="feature"><h3>Denbighshire</h3><p>Coastal days, local culture and family activities around Prestatyn, Rhyl and inland towns.</p><a href="denbighshire.html">Explore Denbighshire ↗</a></div>
+<div class="feature"><h3>Gwynedd &amp; Eryri</h3><p>Mountain scenery, heritage railways and outdoor adventures. Plan safely.</p><a href="gwynedd-eryri.html">Explore Gwynedd &amp; Eryri ↗</a></div>
+<div class="feature"><h3>Anglesey</h3><p>Island beaches, family attractions and days out around the coast.</p><a href="anglesey.html">Explore Anglesey ↗</a></div>
+<div class="feature"><h3>Wrexham &amp; Llangollen</h3><p>Heritage, events and family days out across the Dee Valley and beyond.</p><a href="wrexham-llangollen.html">Explore Wrexham &amp; Llangollen ↗</a></div>
+</div></section>
+
 <section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Choose an area and activity above, then tap “Show my day-out ideas”. Or browse the full directory below when you are ready.</p><button class="btn dark" id="browse" type="button" aria-expanded="false">Browse all attractions ↓</button><p id="browse-note" class="muted" style="font-size:13px;margin:8px 0 0">The full directory is tucked away to keep the page easier to explore on your phone.</p><div class="cards" id="results" hidden></div></section>
 
 
@@ -386,6 +411,8 @@ function todayISO(){
  return local.toISOString().slice(0,10);
 }
 function eventDate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+let showAllEvents = false;
+const EVENTS_PREVIEW_LIMIT = 6;
 function renderEvents(){
  const today=todayISO();
  const from=document.getElementById("event-from").value||today;
@@ -394,8 +421,10 @@ function renderEvents(){
  const type=document.getElementById("event-type").value;
  // Hide listings whose final date has passed, even if a visitor selects an older date range.
  const list=familyEvents.filter(e=>e.end>=today&&e.end>=from&&e.start<=to&&(area==="all"||e.area===area)&&(type==="all"||e.type===type));
+ list.sort((a,b)=>a.start.localeCompare(b.start));
  const root=document.getElementById("event-results");root.innerHTML="";
- list.sort((a,b)=>a.start.localeCompare(b.start)).forEach(e=>{
+ const visible=showAllEvents?list:list.slice(0,EVENTS_PREVIEW_LIMIT);
+ visible.forEach(e=>{
   const card=document.createElement("article");card.className="event-card";
   const date=document.createElement("span");date.className="event-date";date.textContent=e.start===e.end?eventDate(e.start):eventDate(e.start)+" – "+eventDate(e.end);
   const h=document.createElement("h3");h.textContent=e.title;
@@ -404,7 +433,17 @@ function renderEvents(){
   const link=document.createElement("a");link.href=e.url;link.target="_blank";link.rel="noopener";link.textContent="Check event details ↗";
   card.append(date,h,meta,desc,link);root.appendChild(card);
  });
- document.getElementById("event-count").textContent=list.length?`Showing ${list.length} upcoming matching event${list.length===1?"":"s"}.`:"No upcoming events match those filters. Try widening the dates or choosing all areas.";
+ const moreWrap=document.getElementById("event-more-wrap");
+ const moreButton=document.getElementById("event-more");
+ const hasMore=list.length>EVENTS_PREVIEW_LIMIT;
+ moreWrap.hidden=!hasMore;
+ moreButton.textContent=showAllEvents?"Show fewer events":"Show all "+list.length+" events";
+ moreButton.setAttribute("aria-expanded",String(showAllEvents));
+ document.getElementById("event-count").textContent=list.length
+  ? (showAllEvents||!hasMore
+      ? `Showing all ${list.length} matching event${list.length===1?"":"s"}.`
+      : `Showing the next ${visible.length} of ${list.length} matching events.`)
+  : "No upcoming events match those filters. Try widening the dates or choosing all areas.";
 }
 async function loadEvents(){
  const count=document.getElementById("event-count");
@@ -424,7 +463,15 @@ async function loadEvents(){
 }
 const eventFrom=document.getElementById("event-from");
 eventFrom.value=todayISO();
-document.getElementById("event-filter").addEventListener("click",renderEvents);
-document.getElementById("event-reset").addEventListener("click",()=>{eventFrom.value=todayISO();document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";renderEvents();});
+document.getElementById("event-filter").addEventListener("click",()=>{showAllEvents=false;renderEvents();});
+document.getElementById("event-reset").addEventListener("click",()=>{showAllEvents=false;eventFrom.value=todayISO();document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";renderEvents();});
+document.getElementById("event-more").addEventListener("click",()=>{showAllEvents=!showAllEvents;renderEvents();});
 loadEvents();
+
+// Measure useful interactions in Google Analytics without collecting personal information.
+function trackFfw(name, details={}) { if (typeof gtag === "function") gtag("event", name, details); }
+document.getElementById("plan")?.addEventListener("click",()=>trackFfw("planner_search",{area:document.getElementById("area").value,activity:document.getElementById("type").value}));
+document.getElementById("event-filter")?.addEventListener("click",()=>trackFfw("event_filter",{area:document.getElementById("event-area").value,event_type:document.getElementById("event-type").value}));
+document.getElementById("event-more")?.addEventListener("click",()=>trackFfw("event_list_expand"));
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hostname&&a.hostname!==location.hostname)trackFfw("outbound_click",{link_url:a.href});});
 </script></body></html>
