@@ -149,7 +149,7 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 <section class="panel events-calendar" id="events-calendar" aria-labelledby="events-calendar-title">
   <div class="calendar-heading">
     <div><div class="kicker">PLAN AHEAD</div><h2 id="events-calendar-title">Family events calendar</h2>
-      <p class="muted">Browse a few upcoming events and filter by date, area or event type. Listings are selected from public North Wales event directories; check the organiser before setting off.</p>
+      <p class="muted">Browse upcoming events and filter by date, area or event type. Listings are maintained separately so they can be updated without rebuilding the website; check the organiser before setting off.</p>
     </div>
     <a class="btn" href="mailto:FamilyFunWales@icloud.com?subject=Submit%20an%20event%20for%20Family%20Fun%20Wales">Submit an event</a>
   </div>
@@ -163,7 +163,7 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
   </div>
   <p id="event-count" class="muted" aria-live="polite">Showing upcoming events.</p>
   <div id="event-results" class="event-grid"></div>
-  <p class="event-disclaimer">These are selected listings, not a live feed. Dates, availability, prices and suitability can change. Follow the source link to confirm details with the organiser.</p>
+  <p class="event-disclaimer">Listings are curated and updated separately; this is not an automatic live feed. Expired events are hidden automatically. Dates, availability, prices and suitability can change, so confirm details with the organiser.</p>
   <div class="event-directory-links"><a href="https://www.northwalesevents.com/events/" target="_blank" rel="noopener">More family events at North Wales Events ↗</a><a href="https://www.gonorthwales.co.uk/whats-on/events" target="_blank" rel="noopener">More events at Go North Wales ↗</a></div>
 </section>
 <section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Choose an area and activity above, then tap “Show my day-out ideas”. Or browse the full directory below when you are ready.</p><button class="btn dark" id="browse" type="button" aria-expanded="false">Browse all attractions ↓</button><p id="browse-note" class="muted" style="font-size:13px;margin:8px 0 0">The full directory is tucked away to keep the page easier to explore on your phone.</p><div class="cards" id="results" hidden></div></section>
@@ -379,31 +379,21 @@ document.getElementById("surprise").addEventListener("click",()=>{
  document.getElementById("budget").value="all";document.getElementById("weather").value="all";plan();
 });
 
-const familyEvents=[
- {title:"The Winter Wanderer: Ffestiniog Railway",start:"2026-12-28",end:"2027-01-02",area:"gwynedd",place:"Porthmadog",type:"seasonal",summary:"A winter heritage railway journey between Porthmadog Harbour Station and Tan-y-Bwlch. Published dates include 28 December to 2 January; check train times and tickets.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Mince Pie Specials: Llangollen Railway",start:"2026-12-30",end:"2027-01-02",area:"wrexham",place:"Llangollen",type:"seasonal",summary:"Post-Christmas heritage railway trips, with published operating dates on 30 and 31 December and 1 and 2 January. Check the railway for departure times and tickets.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"Pinocchio: Theatr Clwyd Rock and Roll Panto",start:"2026-11-21",end:"2027-01-16",area:"flintshire",place:"Theatr Clwyd, Mold",type:"seasonal",summary:"Family pantomime with live music. The published run ends 16 January 2027; check remaining performances and age guidance.",url:"https://www.northwalesevents.com/events/tag/family/"},
- {title:"Card Fest: North Wales",start:"2027-01-30",end:"2027-01-30",area:"conwy",place:"Llandudno",type:"festival",summary:"Collectibles festival with vendor tables, trading-card tournaments, a discovery zone, gaming, arts and activities for all ages. Published hours: 10am–4pm.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"Nick Beer Llandudno 10K",start:"2027-02-07",end:"2027-02-07",area:"conwy",place:"Llandudno",type:"activity",summary:"Coastal 10K running event on Llandudno's promenade and around the Great Orme. More suitable as a spectator event for many families; check road closures and event details.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"A Saint David’s Celebration Concert",start:"2027-02-28",end:"2027-02-28",area:"wrexham",place:"Wrexham",type:"festival",summary:"St David's celebration concert featuring Welsh male voice choirs. Published start time: 7pm; check venue and ticket details.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"Johns’ Boys Welsh Male Voice Choir",start:"2027-03-06",end:"2027-03-06",area:"coast",place:"Rhyl Pavilion Theatre",type:"activity",summary:"Live performance by the award-winning Welsh male voice choir. Published time: 7:30pm; check age guidance and tickets.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"Behind the Spotlight: Tina and Whitney",start:"2027-03-12",end:"2027-03-12",area:"coast",place:"Rhyl",type:"activity",summary:"Live theatre production combining music, dance, drama and narration. Published time: 7:30pm; check ticket availability and age guidance.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
- {title:"Llandudno Victorian Extravaganza",start:"2027-05-01",end:"2027-05-03",area:"conwy",place:"Llandudno",type:"festival",summary:"A popular early-May bank holiday event celebrating the Victorian era. Check the organiser's programme for attractions, parade details and timings.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"FOCUS Wales",start:"2027-05-06",end:"2027-05-08",area:"wrexham",place:"Wrexham",type:"festival",summary:"Multi-day music and arts festival across Wrexham. Some performances may be better suited to older audiences; check individual event age restrictions.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Caernarfon Food Festival",start:"2027-05-08",end:"2027-05-08",area:"gwynedd",place:"Caernarfon",type:"festival",summary:"A food festival in Caernarfon, with an opportunity to explore local food and the town. Check the organiser for programme and opening times.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Trefriw Walking Festival",start:"2027-05-21",end:"2027-05-23",area:"conwy",place:"Trefriw",type:"activity",summary:"A weekend of organised walks in and around Trefriw. Check route lengths, difficulty and suitability before booking with children.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Gŵyl Cefni",start:"2027-06-04",end:"2027-06-05",area:"anglesey",place:"Llangefni, Anglesey",type:"festival",summary:"Welsh-language music and culture festival in Llangefni. Check the programme for family activities and performance times.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Llangollen International Musical Eisteddfod",start:"2027-07-07",end:"2027-07-11",area:"wrexham",place:"Llangollen",type:"festival",summary:"International celebration of music, dance and culture, marking its 80th anniversary in 2027. Check the programme for family-friendly performances.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Sesiwn Fawr Dolgellau",start:"2027-07-15",end:"2027-07-18",area:"gwynedd",place:"Dolgellau",type:"festival",summary:"Folk and world music festival in Dolgellau. Check the published programme and age guidance for individual performances.",url:"https://goanddiscover.wales/events/north-wales/"},
- {title:"Anglesey County Show",start:"2027-08-10",end:"2027-08-11",area:"anglesey",place:"Mona, Anglesey",type:"festival",summary:"Agricultural show with livestock, horse classes and local produce. Check the show website for tickets, family activities and travel information.",url:"https://goanddiscover.wales/events/north-wales/"}
-];
+let familyEvents = [];
+function todayISO(){
+ const now=new Date();
+ const local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+ return local.toISOString().slice(0,10);
+}
 function eventDate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
 function renderEvents(){
- const from=document.getElementById("event-from").value||"0000-01-01";
+ const today=todayISO();
+ const from=document.getElementById("event-from").value||today;
  const to=document.getElementById("event-to").value||"9999-12-31";
  const area=document.getElementById("event-area").value;
  const type=document.getElementById("event-type").value;
- const list=familyEvents.filter(e=>e.end>=from&&e.start<=to&&(area==="all"||e.area===area)&&(type==="all"||e.type===type));
+ // Hide listings whose final date has passed, even if a visitor selects an older date range.
+ const list=familyEvents.filter(e=>e.end>=today&&e.end>=from&&e.start<=to&&(area==="all"||e.area===area)&&(type==="all"||e.type===type));
  const root=document.getElementById("event-results");root.innerHTML="";
  list.sort((a,b)=>a.start.localeCompare(b.start)).forEach(e=>{
   const card=document.createElement("article");card.className="event-card";
@@ -414,10 +404,27 @@ function renderEvents(){
   const link=document.createElement("a");link.href=e.url;link.target="_blank";link.rel="noopener";link.textContent="Check event details ↗";
   card.append(date,h,meta,desc,link);root.appendChild(card);
  });
- document.getElementById("event-count").textContent=list.length?`Showing ${list.length} matching event${list.length===1?"":"s"}.`:"No events match those filters. Try widening the dates or choosing all areas.";
+ document.getElementById("event-count").textContent=list.length?`Showing ${list.length} upcoming matching event${list.length===1?"":"s"}.`:"No upcoming events match those filters. Try widening the dates or choosing all areas.";
 }
+async function loadEvents(){
+ const count=document.getElementById("event-count");
+ count.textContent="Loading upcoming events…";
+ try{
+  const response=await fetch("events.json",{cache:"no-store"});
+  if(!response.ok) throw new Error("Could not load events.json (HTTP "+response.status+")");
+  const data=await response.json();
+  if(!Array.isArray(data)) throw new Error("The events file is not a list");
+  familyEvents=data.filter(e=>e&&e.title&&e.start&&e.end&&e.area&&e.type&&e.summary&&e.url);
+  renderEvents();
+ }catch(error){
+  console.error("Family events could not be loaded:",error);
+  document.getElementById("event-results").innerHTML="";
+  count.textContent="The events list could not be loaded. Please try again shortly.";
+ }
+}
+const eventFrom=document.getElementById("event-from");
+eventFrom.value=todayISO();
 document.getElementById("event-filter").addEventListener("click",renderEvents);
-document.getElementById("event-reset").addEventListener("click",()=>{document.getElementById("event-from").value="2026-12-29";document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";renderEvents();});
-renderEvents();
-
+document.getElementById("event-reset").addEventListener("click",()=>{eventFrom.value=todayISO();document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";renderEvents();});
+loadEvents();
 </script></body></html>
