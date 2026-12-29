@@ -1,0 +1,162 @@
+[
+  {
+    "title": "The Winter Wanderer: Ffestiniog Railway",
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "area": "gwynedd",
+    "place": "Porthmadog",
+    "type": "seasonal",
+    "summary": "A winter heritage railway journey between Porthmadog Harbour Station and Tan-y-Bwlch. Published dates include 28 December to 2 January; check train times and tickets.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Mince Pie Specials: Llangollen Railway",
+    "start": "2026-12-30",
+    "end": "2027-01-02",
+    "area": "wrexham",
+    "place": "Llangollen",
+    "type": "seasonal",
+    "summary": "Post-Christmas heritage railway trips, with published operating dates on 30 and 31 December and 1 and 2 January. Check the railway for departure times and tickets.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Pinocchio: Theatr Clwyd Rock and Roll Panto",
+    "start": "2026-11-21",
+    "end": "2027-01-16",
+    "area": "flintshire",
+    "place": "Theatr Clwyd, Mold",
+    "type": "seasonal",
+    "summary": "Family pantomime with live music. The published run ends 16 January 2027; check remaining performances and age guidance.",
+    "url": "https://www.northwalesevents.com/events/tag/family/"
+  },
+  {
+    "title": "Card Fest: North Wales",
+    "start": "2027-01-30",
+    "end": "2027-01-30",
+    "area": "conwy",
+    "place": "Llandudno",
+    "type": "festival",
+    "summary": "Collectibles festival with vendor tables, trading-card tournaments, a discovery zone, gaming, arts and activities for all ages. Published hours: 10am–4pm.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Nick Beer Llandudno 10K",
+    "start": "2027-02-07",
+    "end": "2027-02-07",
+    "area": "conwy",
+    "place": "Llandudno",
+    "type": "activity",
+    "summary": "Coastal 10K running event on Llandudno's promenade and around the Great Orme. More suitable as a spectator event for many families; check road closures and event details.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "A Saint David’s Celebration Concert",
+    "start": "2027-02-28",
+    "end": "2027-02-28",
+    "area": "wrexham",
+    "place": "Wrexham",
+    "type": "festival",
+    "summary": "St David's celebration concert featuring Welsh male voice choirs. Published start time: 7pm; check venue and ticket details.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Johns’ Boys Welsh Male Voice Choir",
+    "start": "2027-03-06",
+    "end": "2027-03-06",
+    "area": "coast",
+    "place": "Rhyl Pavilion Theatre",
+    "type": "activity",
+    "summary": "Live performance by the award-winning Welsh male voice choir. Published time: 7:30pm; check age guidance and tickets.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Behind the Spotlight: Tina and Whitney",
+    "start": "2027-03-12",
+    "end": "2027-03-12",
+    "area": "coast",
+    "place": "Rhyl",
+    "type": "activity",
+    "summary": "Live theatre production combining music, dance, drama and narration. Published time: 7:30pm; check ticket availability and age guidance.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Llandudno Victorian Extravaganza",
+    "start": "2027-05-01",
+    "end": "2027-05-03",
+    "area": "conwy",
+    "place": "Llandudno",
+    "type": "festival",
+    "summary": "A popular early-May bank holiday event celebrating the Victorian era. Check the organiser's programme for attractions, parade details and timings.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "FOCUS Wales",
+    "start": "2027-05-06",
+    "end": "2027-05-08",
+    "area": "wrexham",
+    "place": "Wrexham",
+    "type": "festival",
+    "summary": "Multi-day music and arts festival across Wrexham. Some performances may be better suited to older audiences; check individual event age restrictions.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Caernarfon Food Festival",
+    "start": "2027-05-08",
+    "end": "2027-05-08",
+    "area": "gwynedd",
+    "place": "Caernarfon",
+    "type": "festival",
+    "summary": "A food festival in Caernarfon, with an opportunity to explore local food and the town. Check the organiser for programme and opening times.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Trefriw Walking Festival",
+    "start": "2027-05-21",
+    "end": "2027-05-23",
+    "area": "conwy",
+    "place": "Trefriw",
+    "type": "activity",
+    "summary": "A weekend of organised walks in and around Trefriw. Check route lengths, difficulty and suitability before booking with children.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Gŵyl Cefni",
+    "start": "2027-06-04",
+    "end": "2027-06-05",
+    "area": "anglesey",
+    "place": "Llangefni, Anglesey",
+    "type": "festival",
+    "summary": "Welsh-language music and culture festival in Llangefni. Check the programme for family activities and performance times.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Llangollen International Musical Eisteddfod",
+    "start": "2027-07-07",
+    "end": "2027-07-11",
+    "area": "wrexham",
+    "place": "Llangollen",
+    "type": "festival",
+    "summary": "International celebration of music, dance and culture, marking its 80th anniversary in 2027. Check the programme for family-friendly performances.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Sesiwn Fawr Dolgellau",
+    "start": "2027-07-15",
+    "end": "2027-07-18",
+    "area": "gwynedd",
+    "place": "Dolgellau",
+    "type": "festival",
+    "summary": "Folk and world music festival in Dolgellau. Check the published programme and age guidance for individual performances.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Anglesey County Show",
+    "start": "2027-08-10",
+    "end": "2027-08-11",
+    "area": "anglesey",
+    "place": "Mona, Anglesey",
+    "type": "festival",
+    "summary": "Agricultural show with livestock, horse classes and local produce. Check the show website for tickets, family activities and travel information.",
+    "url": "https://goanddiscover.wales/events/north-wales/"
+  }
+]
