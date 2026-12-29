@@ -76,6 +76,17 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 .about-compact .founder-mark span{font-size:16px;margin-top:5px}
 .about-compact a{font-size:12px}
 @media(max-width:650px){.about-compact .founder{grid-template-columns:1fr 115px;align-items:start}.about-compact .founder-mark span{font-size:14px}}
+
+.whats-on{background:linear-gradient(115deg,#172c3b 0%,#24546a 100%);color:#fff;border:0;padding:20px;margin-bottom:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.whats-on h2{color:#fff;font-size:25px;margin:0 0 5px}
+.whats-on p{color:#e7f2ee;margin:5px 0 10px}
+.whats-on .event-links{display:flex;flex-wrap:wrap;gap:9px}
+.whats-on .event-links a{display:inline-block;background:var(--mint);color:var(--navy);font-weight:800;text-decoration:none;padding:10px 13px;border-radius:10px;font-size:14px}
+.whats-on .event-note{font-size:12px;color:#d7e7e0;margin-top:8px}
+.whats-on .event-side{background:#ffffff12;border:1px solid #ffffff35;border-radius:13px;padding:14px}
+.whats-on .event-side strong{display:block;color:var(--mint);font-size:14px;margin-bottom:5px}
+.whats-on .event-side a{color:#fff;font-weight:800}
+@media(max-width:650px){.whats-on{grid-template-columns:1fr;gap:12px;padding:16px}.whats-on h2{font-size:22px}}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCV5YJTQSS"></script>
@@ -83,13 +94,32 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 </head><body>
 <header><div class="wrap"><div class="kicker">FAMILY FUN WALES</div><h1>Your perfect day out starts here.</h1>
 <p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#partners">For businesses</a></nav>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#whats-on">What's on</a><a class="alt" href="#partners">For businesses</a></nav>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg" alt="Conwy Castle"><strong>Conwy Castle</strong></div><div class="credit">Photo: Nilfanion, CC BY-SA 4.0, via Wikimedia Commons</div></div>
 </div></div></header>
 <main class="wrap">
+
+<section class="panel whats-on" id="whats-on" aria-labelledby="whats-on-title">
+  <div>
+    <div class="kicker">EVENTS, FESTIVALS &amp; FAMILY FUN</div>
+    <h2 id="whats-on-title">What’s on in North Wales?</h2>
+    <p>Find family events, seasonal activities, local shows, markets and festivals happening across North Wales.</p>
+    <div class="event-links">
+      <a href="https://www.northwalesevents.com/events/" target="_blank" rel="noopener">Browse upcoming events ↗</a>
+      <a href="https://www.gonorthwales.co.uk/whats-on/events" target="_blank" rel="noopener">Explore North Wales events ↗</a>
+      <a href="https://www.goanglesey.com/guide/plan/whats-on/" target="_blank" rel="noopener">What’s on in Anglesey ↗</a>
+    </div>
+    <p class="event-note">Event details can change. Always check dates, prices, availability and age guidance with the organiser before travelling.</p>
+  </div>
+  <div class="event-side">
+    <strong>Are you organising a local event?</strong>
+    <p>We’d love to hear about family-friendly events, community days, fairs and festivals across North Wales.</p>
+    <a href="mailto:FamilyFunWales@icloud.com?subject=Add%20an%20event%20to%20Family%20Fun%20Wales">Send us your event details ↗</a>
+  </div>
+</section>
 <section class="panel" id="planner"><h2>Plan your day out</h2><p class="muted">Choose an area, budget and type of activity. The planner will show matching ideas from our growing directory.</p>
 <div class="filters">
 <div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="pwllheli">Pwllheli &amp; Llŷn Peninsula</option><option value="caernarfon">Caernarfon</option><option value="beaumaris">Beaumaris &amp; Anglesey</option><option value="barmouth">Barmouth</option><option value="mold">Mold &amp; Clwydian Range</option><option value="wrexham">Wrexham</option><option value="anglesey">Rest of Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
