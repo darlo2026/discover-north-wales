@@ -87,6 +87,23 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 .whats-on .event-side strong{display:block;color:var(--mint);font-size:14px;margin-bottom:5px}
 .whats-on .event-side a{color:#fff;font-weight:800}
 @media(max-width:650px){.whats-on{grid-template-columns:1fr;gap:12px;padding:16px}.whats-on h2{font-size:22px}}
+
+.events-calendar{margin:0 0 22px}
+.calendar-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.calendar-heading h2{margin:2px 0 4px}.calendar-heading p{margin:4px 0}
+.event-filters{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px;margin:16px 0 8px;align-items:end}
+.event-filters label{display:grid;gap:5px;font-weight:700;font-size:13px}
+.event-filters input,.event-filters select{width:100%;min-height:42px;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.event-filters .btn{min-height:42px}.btn.secondary{background:#e9efec;color:var(--navy)}
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.event-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:7px}
+.event-date{display:inline-block;background:#e5f4ed;color:#15563f;padding:4px 8px;border-radius:7px;font-size:12px;font-weight:800;align-self:flex-start}
+.event-card h3{font-size:17px;line-height:1.25;margin:2px 0}.event-card p{margin:0;font-size:14px}.event-card .event-meta{font-size:12px;color:#58656b}
+.event-card a{font-weight:800;color:#15563f;margin-top:auto;padding-top:5px}
+.event-disclaimer{font-size:12px;color:#59666b;margin:12px 0 6px}.event-directory-links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+@media(max-width:760px){.event-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.event-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.event-grid{grid-template-columns:1fr}.event-filters{grid-template-columns:1fr 1fr}.calendar-heading .btn{width:100%;text-align:center}}
+
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCV5YJTQSS"></script>
@@ -101,6 +118,14 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Conwy%20Castle%20%288004%29.jpg" alt="Conwy Castle"><strong>Conwy Castle</strong></div><div class="credit">Photo: Nilfanion, CC BY-SA 4.0, via Wikimedia Commons</div></div>
 </div></div></header>
 <main class="wrap">
+
+<section class="panel" id="planner"><h2>Plan your day out</h2><p class="muted">Choose an area, budget and type of activity. The planner will show matching ideas from our growing directory.</p>
+<div class="filters">
+<div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="pwllheli">Pwllheli &amp; Llŷn Peninsula</option><option value="caernarfon">Caernarfon</option><option value="beaumaris">Beaumaris &amp; Anglesey</option><option value="barmouth">Barmouth</option><option value="mold">Mold &amp; Clwydian Range</option><option value="wrexham">Wrexham</option><option value="anglesey">Rest of Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
+<div><label for="type">What would you like?</label><select id="type"><option value="all">Anything</option><option value="funfair">Funfairs &amp; amusements</option><option value="softplay">Soft play &amp; indoor play</option><option value="indoor">Rainy-day attractions</option><option value="beach">Beaches &amp; outdoors</option><option value="nature">Nature &amp; animals</option><option value="history">Castles &amp; heritage</option><option value="adventure">Adventure &amp; family parks</option><option value="railway">Trains &amp; transport</option><option value="food">Family-friendly places to eat</option></select></div>
+<div><label for="budget">Budget</label><select id="budget"><option value="all">Any budget</option><option value="free">Free activities</option><option value="paid">Paid attractions okay</option></select></div>
+<div><label for="weather">Weather</label><select id="weather"><option value="all">Any weather</option><option value="wet">Rainy day / indoors</option><option value="dry">Dry day / outdoors</option></select></div>
+</div><div class="actions"><button class="btn" id="plan" type="button">Show my day-out ideas →</button><button class="btn dark" id="surprise" type="button">Surprise me! ✨</button></div><p id="status" class="muted" aria-live="polite">Choose your preferences to find ideas.</p></section>
 
 <section class="panel whats-on" id="whats-on" aria-labelledby="whats-on-title">
   <div>
@@ -120,13 +145,27 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
     <a href="mailto:FamilyFunWales@icloud.com?subject=Add%20an%20event%20to%20Family%20Fun%20Wales">Send us your event details ↗</a>
   </div>
 </section>
-<section class="panel" id="planner"><h2>Plan your day out</h2><p class="muted">Choose an area, budget and type of activity. The planner will show matching ideas from our growing directory.</p>
-<div class="filters">
-<div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="pwllheli">Pwllheli &amp; Llŷn Peninsula</option><option value="caernarfon">Caernarfon</option><option value="beaumaris">Beaumaris &amp; Anglesey</option><option value="barmouth">Barmouth</option><option value="mold">Mold &amp; Clwydian Range</option><option value="wrexham">Wrexham</option><option value="anglesey">Rest of Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
-<div><label for="type">What would you like?</label><select id="type"><option value="all">Anything</option><option value="funfair">Funfairs &amp; amusements</option><option value="softplay">Soft play &amp; indoor play</option><option value="indoor">Rainy-day attractions</option><option value="beach">Beaches &amp; outdoors</option><option value="nature">Nature &amp; animals</option><option value="history">Castles &amp; heritage</option><option value="adventure">Adventure &amp; family parks</option><option value="railway">Trains &amp; transport</option><option value="food">Family-friendly places to eat</option></select></div>
-<div><label for="budget">Budget</label><select id="budget"><option value="all">Any budget</option><option value="free">Free activities</option><option value="paid">Paid attractions okay</option></select></div>
-<div><label for="weather">Weather</label><select id="weather"><option value="all">Any weather</option><option value="wet">Rainy day / indoors</option><option value="dry">Dry day / outdoors</option></select></div>
-</div><div class="actions"><button class="btn" id="plan" type="button">Show my day-out ideas →</button><button class="btn dark" id="surprise" type="button">Surprise me! ✨</button></div><p id="status" class="muted" aria-live="polite">Choose your preferences to find ideas.</p></section>
+
+<section class="panel events-calendar" id="events-calendar" aria-labelledby="events-calendar-title">
+  <div class="calendar-heading">
+    <div><div class="kicker">PLAN AHEAD</div><h2 id="events-calendar-title">Family events calendar</h2>
+      <p class="muted">Browse a few upcoming events and filter by date, area or event type. Listings are selected from public North Wales event directories; check the organiser before setting off.</p>
+    </div>
+    <a class="btn" href="mailto:FamilyFunWales@icloud.com?subject=Submit%20an%20event%20for%20Family%20Fun%20Wales">Submit an event</a>
+  </div>
+  <div class="event-filters" role="group" aria-label="Filter events">
+    <label>From date<input type="date" id="event-from" value="2026-12-29"></label>
+    <label>To date<input type="date" id="event-to"></label>
+    <label>Area<select id="event-area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="gwynedd">Gwynedd &amp; Eryri</option><option value="denbighshire">Denbighshire</option><option value="flintshire">Flintshire</option><option value="wrexham">Wrexham &amp; Llangollen</option><option value="anglesey">Anglesey</option></select></label>
+    <label>Event type<select id="event-type"><option value="all">All family events</option><option value="seasonal">Seasonal &amp; festive</option><option value="festival">Fairs &amp; festivals</option><option value="activity">Activities &amp; days out</option></select></label>
+    <button class="btn" type="button" id="event-filter">Find events</button>
+    <button class="btn secondary" type="button" id="event-reset">Reset</button>
+  </div>
+  <p id="event-count" class="muted" aria-live="polite">Showing upcoming events.</p>
+  <div id="event-results" class="event-grid"></div>
+  <p class="event-disclaimer">These are selected listings, not a live feed. Dates, availability, prices and suitability can change. Follow the source link to confirm details with the organiser.</p>
+  <div class="event-directory-links"><a href="https://www.northwalesevents.com/events/" target="_blank" rel="noopener">More family events at North Wales Events ↗</a><a href="https://www.gonorthwales.co.uk/whats-on/events" target="_blank" rel="noopener">More events at Go North Wales ↗</a></div>
+</section>
 <section class="panel" id="attractions"><h2>Explore family days out</h2><p class="muted">Choose an area and activity above, then tap “Show my day-out ideas”. Or browse the full directory below when you are ready.</p><button class="btn dark" id="browse" type="button" aria-expanded="false">Browse all attractions ↓</button><p id="browse-note" class="muted" style="font-size:13px;margin:8px 0 0">The full directory is tucked away to keep the page easier to explore on your phone.</p><div class="cards" id="results" hidden></div></section>
 
 
@@ -339,4 +378,46 @@ document.getElementById("surprise").addEventListener("click",()=>{
  document.getElementById("area").value=p.area;document.getElementById("type").value=p.type;
  document.getElementById("budget").value="all";document.getElementById("weather").value="all";plan();
 });
+
+const familyEvents=[
+ {title:"The Winter Wanderer: Ffestiniog Railway",start:"2026-12-28",end:"2027-01-02",area:"gwynedd",place:"Porthmadog",type:"seasonal",summary:"A winter heritage railway journey between Porthmadog Harbour Station and Tan-y-Bwlch. Published dates include 28 December to 2 January; check train times and tickets.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Mince Pie Specials: Llangollen Railway",start:"2026-12-30",end:"2027-01-02",area:"wrexham",place:"Llangollen",type:"seasonal",summary:"Post-Christmas heritage railway trips, with published operating dates on 30 and 31 December and 1 and 2 January. Check the railway for departure times and tickets.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"Pinocchio: Theatr Clwyd Rock and Roll Panto",start:"2026-11-21",end:"2027-01-16",area:"flintshire",place:"Theatr Clwyd, Mold",type:"seasonal",summary:"Family pantomime with live music. The published run ends 16 January 2027; check remaining performances and age guidance.",url:"https://www.northwalesevents.com/events/tag/family/"},
+ {title:"Card Fest: North Wales",start:"2027-01-30",end:"2027-01-30",area:"conwy",place:"Llandudno",type:"festival",summary:"Collectibles festival with vendor tables, trading-card tournaments, a discovery zone, gaming, arts and activities for all ages. Published hours: 10am–4pm.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"Nick Beer Llandudno 10K",start:"2027-02-07",end:"2027-02-07",area:"conwy",place:"Llandudno",type:"activity",summary:"Coastal 10K running event on Llandudno's promenade and around the Great Orme. More suitable as a spectator event for many families; check road closures and event details.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"A Saint David’s Celebration Concert",start:"2027-02-28",end:"2027-02-28",area:"wrexham",place:"Wrexham",type:"festival",summary:"St David's celebration concert featuring Welsh male voice choirs. Published start time: 7pm; check venue and ticket details.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"Johns’ Boys Welsh Male Voice Choir",start:"2027-03-06",end:"2027-03-06",area:"coast",place:"Rhyl Pavilion Theatre",type:"activity",summary:"Live performance by the award-winning Welsh male voice choir. Published time: 7:30pm; check age guidance and tickets.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"Behind the Spotlight: Tina and Whitney",start:"2027-03-12",end:"2027-03-12",area:"coast",place:"Rhyl",type:"activity",summary:"Live theatre production combining music, dance, drama and narration. Published time: 7:30pm; check ticket availability and age guidance.",url:"https://www.gonorthwales.co.uk/whats-on/events"},
+ {title:"Llandudno Victorian Extravaganza",start:"2027-05-01",end:"2027-05-03",area:"conwy",place:"Llandudno",type:"festival",summary:"A popular early-May bank holiday event celebrating the Victorian era. Check the organiser's programme for attractions, parade details and timings.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"FOCUS Wales",start:"2027-05-06",end:"2027-05-08",area:"wrexham",place:"Wrexham",type:"festival",summary:"Multi-day music and arts festival across Wrexham. Some performances may be better suited to older audiences; check individual event age restrictions.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Caernarfon Food Festival",start:"2027-05-08",end:"2027-05-08",area:"gwynedd",place:"Caernarfon",type:"festival",summary:"A food festival in Caernarfon, with an opportunity to explore local food and the town. Check the organiser for programme and opening times.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Trefriw Walking Festival",start:"2027-05-21",end:"2027-05-23",area:"conwy",place:"Trefriw",type:"activity",summary:"A weekend of organised walks in and around Trefriw. Check route lengths, difficulty and suitability before booking with children.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Gŵyl Cefni",start:"2027-06-04",end:"2027-06-05",area:"anglesey",place:"Llangefni, Anglesey",type:"festival",summary:"Welsh-language music and culture festival in Llangefni. Check the programme for family activities and performance times.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Llangollen International Musical Eisteddfod",start:"2027-07-07",end:"2027-07-11",area:"wrexham",place:"Llangollen",type:"festival",summary:"International celebration of music, dance and culture, marking its 80th anniversary in 2027. Check the programme for family-friendly performances.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Sesiwn Fawr Dolgellau",start:"2027-07-15",end:"2027-07-18",area:"gwynedd",place:"Dolgellau",type:"festival",summary:"Folk and world music festival in Dolgellau. Check the published programme and age guidance for individual performances.",url:"https://goanddiscover.wales/events/north-wales/"},
+ {title:"Anglesey County Show",start:"2027-08-10",end:"2027-08-11",area:"anglesey",place:"Mona, Anglesey",type:"festival",summary:"Agricultural show with livestock, horse classes and local produce. Check the show website for tickets, family activities and travel information.",url:"https://goanddiscover.wales/events/north-wales/"}
+];
+function eventDate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function renderEvents(){
+ const from=document.getElementById("event-from").value||"0000-01-01";
+ const to=document.getElementById("event-to").value||"9999-12-31";
+ const area=document.getElementById("event-area").value;
+ const type=document.getElementById("event-type").value;
+ const list=familyEvents.filter(e=>e.end>=from&&e.start<=to&&(area==="all"||e.area===area)&&(type==="all"||e.type===type));
+ const root=document.getElementById("event-results");root.innerHTML="";
+ list.sort((a,b)=>a.start.localeCompare(b.start)).forEach(e=>{
+  const card=document.createElement("article");card.className="event-card";
+  const date=document.createElement("span");date.className="event-date";date.textContent=e.start===e.end?eventDate(e.start):eventDate(e.start)+" – "+eventDate(e.end);
+  const h=document.createElement("h3");h.textContent=e.title;
+  const meta=document.createElement("p");meta.className="event-meta";meta.textContent=e.place;
+  const desc=document.createElement("p");desc.textContent=e.summary;
+  const link=document.createElement("a");link.href=e.url;link.target="_blank";link.rel="noopener";link.textContent="Check event details ↗";
+  card.append(date,h,meta,desc,link);root.appendChild(card);
+ });
+ document.getElementById("event-count").textContent=list.length?`Showing ${list.length} matching event${list.length===1?"":"s"}.`:"No events match those filters. Try widening the dates or choosing all areas.";
+}
+document.getElementById("event-filter").addEventListener("click",renderEvents);
+document.getElementById("event-reset").addEventListener("click",()=>{document.getElementById("event-from").value="2026-12-29";document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";renderEvents();});
+renderEvents();
+
 </script></body></html>
