@@ -76,14 +76,10 @@ footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
 .about-compact .founder-mark span{font-size:16px;margin-top:5px}
 .about-compact a{font-size:12px}
 @media(max-width:650px){.about-compact .founder{grid-template-columns:1fr 115px;align-items:start}.about-compact .founder-mark span{font-size:14px}}
-</style><!-- Google tag (gtag.js) -->
+</style>
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCV5YJTQSS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-RCV5YJTQSS');
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RCV5YJTQSS');</script>
 </head><body>
 <header><div class="wrap"><div class="kicker">FAMILY FUN WALES</div><h1>Your perfect day out starts here.</h1>
 <p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
@@ -168,7 +164,7 @@ const places = [
 {name:"Great Orme Tramway",area:"conwy",type:"railway",cost:"paid",weather:"dry",description:"Historic tramway with panoramic views. Check operating dates and fares.",url:"https://www.greatormetramway.com/",image:""},
 {name:"Bodnant Garden",area:"conwy",type:"nature",cost:"paid",weather:"dry",description:"Gardens, woodland paths and seasonal colour. Check opening and admission.",url:"https://www.nationaltrust.org.uk/visit/wales/bodnant-garden",image:""},
 {name:"Colwyn Bay Beach",area:"conwy",type:"beach",cost:"free",weather:"dry",description:"Seaside beach for walks and family time. Check local notices.",url:"https://www.visitconwy.org.uk/",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Colwyn%20Bay%20-%20Flickr%20-%20Terry%20Kearney.jpg"},
-{name:"GreenWood Family Park",area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Family adventure park with rides and activities. Check seasonal opening and tickets.",url:"https://greenwoodfamilypark.co.uk/",image:""},
+{name:"GreenWood Family Park",area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Family adventure park with rides and activities. Check seasonal opening and tickets.",url:"https://www.greenwoodfamilypark.co.uk/",image:""},
 {name:"Anglesey Sea Zoo",area:"anglesey",type:"nature",cost:"paid",weather:"wet",description:"Aquarium and marine-life attraction. Check current visitor information.",url:"https://www.angleseyseazoo.co.uk/",image:""},
 {name:"Newborough Beach & Forest",area:"anglesey",type:"beach",cost:"free",weather:"dry",description:"Beach, forest walks and views towards Eryri. Check parking and nature-reserve guidance.",url:"https://www.visitanglesey.co.uk/",image:""},
 {name:"Yr Wyddfa / Snowdon",area:"eryri",type:"adventure",cost:"free",weather:"dry",description:"Mountain walks for prepared visitors. Check official mountain conditions, route difficulty and weather before setting out.",url:"https://eryri.gov.wales/",image:""},
@@ -209,11 +205,11 @@ const places = [
 ,{name:"Glasfryn Parc, near Pwllheli",area:"pwllheli",type:"adventure",cost:"paid",weather:"all",description:"Multi-activity family centre with go-karting, bowling, soft play, archery, crazy golf and seasonal watersports. Check age restrictions, activity availability and prices before booking.",url:"https://www.glasfryn.co.uk/",image:""}
 ,{name:"Pwllheli Beach",area:"pwllheli",type:"beach",cost:"free",weather:"dry",description:"Wide sandy beach and seafront for family walks, sandcastles and paddling. Check tide times, seasonal lifeguard cover and local beach notices.",url:"https://tfw.wales/places/things-to-do-in/pwllheli",image:""}
 ,{name:"Llanbedrog Beach",area:"pwllheli",type:"beach",cost:"paid",weather:"dry",description:"Sheltered sandy bay known for its colourful beach huts and shallow shoreline. Parking charges may apply; check National Trust visitor information and beach conditions.",url:"https://www.nationaltrust.org.uk/visit/wales/llanbedrog-beach",image:""}
-,{name:"Caernarfon Castle",area:"caernarfon",type:"history",cost:"paid",weather:"dry",description:"Explore the impressive medieval fortress and its towers, exhibitions and views over the Menai Strait. Check Cadw opening times, admission and access information.",url:"https://cadw.gov.wales/visit/places-to-visit/caernarfon-castle",image:""}
-,{name:"GreenWood Family Park",area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Woodland family adventure park with rides, play areas and outdoor activities. Seasonal operation and activity availability can vary; check tickets and opening dates.",url:"https://greenwoodfamilypark.co.uk/",image:""}
+,,area:"caernarfon",type:"history",cost:"paid",weather:"dry",description:"Explore the impressive medieval fortress and its towers, exhibitions and views over the Menai Strait. Check Cadw opening times, admission and access information.",url:"https://cadw.gov.wales/visit/places-to-visit/caernarfon-castle",image:""}
+,,area:"caernarfon",type:"adventure",cost:"paid",weather:"dry",description:"Woodland family adventure park with rides, play areas and outdoor activities. Seasonal operation and activity availability can vary; check tickets and opening dates.",url:"https://www.greenwoodfamilypark.co.uk/",image:""}
 ,{name:"Gypsy Wood Family Park, Bontnewydd",area:"caernarfon",type:"nature",cost:"paid",weather:"dry",description:"Family attraction with animals, a miniature railway and woodland play. Check seasonal opening, age suitability and ticket details before travelling.",url:"https://www.gypsywood.co.uk/",image:""}
 ,{name:"Parc Glynllifon",area:"caernarfon",type:"nature",cost:"paid",weather:"dry",description:"Historic parkland with woodland walks, sculptures and a children's play area. Check current opening, facilities and any admission or parking charges.",url:"https://www.parcglynllifon.co.uk/",image:""}
-,{name:"Beaumaris Castle",area:"beaumaris",type:"history",cost:"paid",weather:"dry",description:"Explore the remarkable unfinished medieval castle, moat and exhibition. Check Cadw opening times, family ticket prices and access guidance.",url:"https://cadw.gov.wales/visit/places-to-visit/beaumaris-castle",image:""}
+,,area:"beaumaris",type:"history",cost:"paid",weather:"dry",description:"Explore the remarkable unfinished medieval castle, moat and exhibition. Check Cadw opening times, family ticket prices and access guidance.",url:"https://cadw.gov.wales/visit/places-to-visit/beaumaris-castle",image:""}
 ,{name:"Beaumaris Pier",area:"beaumaris",type:"beach",cost:"free",weather:"dry",description:"Traditional pier with views across the Menai Strait. A popular spot for a gentle stroll and family crabbing; check local conditions and any pier facilities.",url:"https://www.visitanglesey.co.uk/",image:""}
 ,{name:"Seacoast Safaris, Beaumaris",area:"beaumaris",type:"adventure",cost:"paid",weather:"dry",description:"Seasonal wildlife and sightseeing boat trips around Puffin Island and the Menai Strait. Trips are weather-dependent; check sailing dates, age guidance and book ahead.",url:"https://www.seacoastsafaris.co.uk/",image:""}
 ,{name:"Barmouth Beach",area:"barmouth",type:"beach",cost:"free",weather:"dry",description:"A broad sandy seaside beach with traditional family amusements in season. Check tide times, beach notices and seasonal facilities before visiting.",url:"https://www.barmouth-wales.co.uk/",image:""}
@@ -258,7 +254,7 @@ const places = [
 ,{name:"The Sun Verge / Min yr Haul, Rhyl",area:"coast",type:"food",cost:"paid",weather:"all",description:"Seafront pub and carvery serving traditional meals, with an outdoor play area for children. Check carvery days and current opening times.",url:"https://www.thesunvergepubrhyl.co.uk/",image:""}
 ,{name:"Ffordd Derwen, Rhyl",area:"coast",type:"food",cost:"paid",weather:"all",description:"Family-friendly community pub serving traditional pub meals, lunch options and Sunday lunch. Check the menu and availability before visiting.",url:"https://www.google.com/maps/search/?api=1&query=Ffordd+Derwen+Rhyl",image:""}
 ,{name:"Kite Surf Café, Rhyl seafront",area:"coast",type:"food",cost:"paid",weather:"all",description:"Beachfront café serving food and drinks on East Parade, a handy stop during a seafront day out. Check seasonal opening and menu details.",url:"https://www.kitesurfcafe.co.uk/",image:""}
-,{name:"The Harbour, Kinmel Bay",area:"coast",type:"food",cost:"paid",weather:"all",description:"Family-friendly pub restaurant overlooking the River Clwyd, with a children's menu, classic pub meals and a beer garden.",url:"https://www.google.com/maps/search/?api=1&query=The+Harbour+Kinmel+Bay",image:"https://images.openai.com/static-rsc-1/yNsXh7orsyoD408a8enHzFwBrY_nAzuvMPbwJuHvwZnQGiLv0KfwRsBnv7wUgvGbWj2j6WWmd2yAoxHnpgB7FwdV750OKaDm3cZKYJKHlk6yBsBlwWH7bpula9-oeaNsu9qSFQ4iSMSR3YRUtpRga2F8qEUkmhKRwmginoX2zrM",rating:"4.0",reviewCount:"1552"}
+,{name:"The Harbour, Kinmel Bay",area:"coast",type:"food",cost:"paid",weather:"all",description:"Family-friendly Hungry Horse pub restaurant on Foryd Road, overlooking the River Clwyd, with a children's menu, pub classics and a beer garden. Check the current menu and serving times.",url:"https://www.hungryhorse.co.uk/pubs/clwyd/harbour",image:""}
 ,{name:"Rainforest Diner at SC2, Rhyl",area:"coast",type:"food",cost:"paid",weather:"wet",description:"On-site diner at SC2 with meal deals and children's meal options, useful when combining lunch with a waterpark or indoor play visit. Check access and opening with SC2.",url:"https://www.sc2rhyl.co.uk/",image:""}
 ,{name:"Jake's Family Restaurant & Bar, Towyn",area:"coast",type:"food",cost:"paid",weather:"all",description:"Family-oriented restaurant and bar at Whitehouse Leisure Park, suitable for a casual holiday meal. Check current menu, entertainment and opening times.",url:"https://www.google.com/maps/search/?api=1&query=Jake%27s+Family+Restaurant+Towyn",image:""}
 ,{name:"Knightly's Bar, Towyn",area:"coast",type:"food",cost:"paid",weather:"all",description:"Family-friendly pub and casual dining venue at Knightly's, with entertainment on selected evenings. Check food service times and age/access arrangements.",url:"https://www.google.com/maps/search/?api=1&query=Knightly%27s+Bar+Towyn",image:""}
@@ -270,6 +266,11 @@ const places = [
 ,{name:"The William Morgan, Prestatyn",area:"coast",type:"food",cost:"paid",weather:"all",description:"High Street pub serving breakfast, pub meals and Sunday roasts. Family access and serving times can vary, so check the venue's current policy before visiting.",url:"https://www.google.com/maps/search/?api=1&query=The+William+Morgan+Prestatyn",image:""}
 ,{name:"Karl's Fish & Chips, Prestatyn",area:"coast",type:"food",cost:"paid",weather:"all",description:"Long-running family fish-and-chip shop on Station Road with takeaway and café seating. Check current opening hours and menu.",url:"https://www.google.com/maps/search/?api=1&query=Karl%27s+Fish+and+Chips+Prestatyn",image:""}
 ,{name:"TU MUNDO, Prestatyn",area:"coast",type:"food",cost:"paid",weather:"all",description:"Independent High Street coffee shop serving coffee, cakes, brunch and lunch, with vegan and gluten-free options. Check current menu and opening hours.",url:"https://www.google.com/maps/search/?api=1&query=TU+MUNDO+Prestatyn",image:""}
+
+,{name:"Yr Hwylfan / The Fun Centre, Caernarfon",area:"caernarfon",type:"softplay",cost:"paid",weather:"wet",description:"Large indoor family play centre with slides, climbing areas, a dedicated under-5s area, mini electric go-karts and a family restaurant. Check sessions, age guidance and prices before visiting.",url:"https://www.thefuncentre.co.uk/",image:""}
+,{name:"Home Front Museum, Llandudno",area:"conwy",type:"history",cost:"paid",weather:"wet",description:"Indoor living-history museum exploring everyday civilian life in 1940s Britain. Seasonal opening applies; check current dates, times and family admission before travelling.",url:"https://www.homefrontmuseum.co.uk/",image:""}
+,{name:"Great Orme Mines, Llandudno",area:"conwy",type:"history",cost:"paid",weather:"all",description:"Explore Bronze Age underground mine passages, the visitor centre and outdoor archaeological features. Seasonal opening and underground conditions apply; check admission and access information before visiting.",url:"https://www.greatormemines.info/",image:""}
+,{name:"DangerPoint, Talacre",area:"coast",type:"indoor",cost:"paid",weather:"wet",description:"Interactive family visitor centre with a fun detective-style trail teaching children about everyday safety. Family visits are generally during local school holidays; check dates and book ahead.",url:"https://dangerpoint.org.uk/",image:""}
 
 ];
 function renderCards(list){
@@ -300,7 +301,7 @@ function plan(){
 document.getElementById("plan").addEventListener("click",()=>{document.getElementById("browse").textContent="Hide attraction listings ↑";document.getElementById("browse").setAttribute("aria-expanded","true");plan();});
 document.getElementById("browse").addEventListener("click",()=>{
  const root=document.getElementById("results"),btn=document.getElementById("browse"),note=document.getElementById("browse-note");
- if(root.hidden){renderCards(places);btn.textContent="Hide attraction listings ↑";btn.setAttribute("aria-expanded","true");note.textContent=`Showing ${places.length} family days out and places to eat. Use the planner above to narrow the list.`;}
+ if(root.hidden){renderCards(places);btn.textContent="Hide attraction listings ↑";btn.setAttribute("aria-expanded","true");note.textContent=`Showing ${places.length} family days out and places to eat. Check provider websites for current opening, prices and booking. Use the planner above to narrow the list.`;}
  else{root.hidden=true;btn.textContent="Browse all attractions ↓";btn.setAttribute("aria-expanded","false");note.textContent="The full directory is tucked away to keep the page easier to explore on your phone.";}
 });
 document.getElementById("surprise").addEventListener("click",()=>{
