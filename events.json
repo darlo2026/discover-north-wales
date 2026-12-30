@@ -1,5 +1,15 @@
 [
   {
+    "title": "Pinocchio: Theatr Clwyd Rock and Roll Panto",
+    "start": "2026-11-21",
+    "end": "2027-01-16",
+    "area": "flintshire",
+    "place": "Theatr Clwyd, Mold",
+    "type": "seasonal",
+    "summary": "Family pantomime with live music. The published run ends 16 January 2027; check remaining performances and age guidance.",
+    "url": "https://www.northwalesevents.com/events/tag/family/"
+  },
+  {
     "title": "The Winter Wanderer: Ffestiniog Railway",
     "start": "2026-12-28",
     "end": "2027-01-02",
@@ -20,14 +30,14 @@
     "url": "https://www.gonorthwales.co.uk/whats-on/events"
   },
   {
-    "title": "Pinocchio: Theatr Clwyd Rock and Roll Panto",
-    "start": "2026-11-21",
-    "end": "2027-01-16",
-    "area": "flintshire",
-    "place": "Theatr Clwyd, Mold",
-    "type": "seasonal",
-    "summary": "Family pantomime with live music. The published run ends 16 January 2027; check remaining performances and age guidance.",
-    "url": "https://www.northwalesevents.com/events/tag/family/"
+    "title": "take pART 2027",
+    "start": "2027-01-23",
+    "end": "2027-01-24",
+    "area": "conwy",
+    "place": "Venue Cymru, Llandudno",
+    "type": "activity",
+    "summary": "Venue Cymru’s annual arts, literature and science weekend for children and families, with workshops and activities including arts and crafts, dance and drama. Check the venue programme and booking details.",
+    "url": "https://www.northwalesevents.com/events/tag/family/day/2027-01-23/"
   },
   {
     "title": "Card Fest: North Wales",
@@ -48,6 +58,16 @@
     "type": "activity",
     "summary": "Coastal 10K running event on Llandudno's promenade and around the Great Orme. More suitable as a spectator event for many families; check road closures and event details.",
     "url": "https://www.gonorthwales.co.uk/whats-on/events"
+  },
+  {
+    "title": "Frozen Jr at Llangollen Town Hall",
+    "start": "2027-02-25",
+    "end": "2027-02-27",
+    "area": "wrexham",
+    "place": "Llangollen Town Hall",
+    "type": "activity",
+    "summary": "Junior stage production of Frozen. Performances are listed across 25–27 February; check individual showtimes, ticket availability and age guidance.",
+    "url": "https://www.northwalesevents.com/events/category/denbighshire/page/2/"
   },
   {
     "title": "A Saint David’s Celebration Concert",
@@ -80,14 +100,34 @@
     "url": "https://www.gonorthwales.co.uk/whats-on/events"
   },
   {
+    "title": "The Wizard of Oz Easter Panto",
+    "start": "2027-03-27",
+    "end": "2027-03-27",
+    "area": "coast",
+    "place": "Rhyl Pavilion Theatre",
+    "type": "activity",
+    "summary": "Easter pantomime from Anton Benson Productions, with Anne Hegerty and Basil Brush. Check the theatre for performance times, tickets and family pricing.",
+    "url": "https://www.northwalesevents.com/events/tag/pantomime/"
+  },
+  {
+    "title": "No Man’s Land 2027",
+    "start": "2027-04-03",
+    "end": "2027-04-04",
+    "area": "coast",
+    "place": "Bodrhyddan Hall, Rhuddlan",
+    "type": "activity",
+    "summary": "Living-history and re-enactment event at Bodrhyddan Hall, with displays covering different historical periods. Check the organiser for admission, programme and family suitability.",
+    "url": "https://www.gonorthwales.co.uk/whats-on/events/1000?p=2"
+  },
+  {
     "title": "Llandudno Victorian Extravaganza",
     "start": "2027-05-01",
     "end": "2027-05-03",
     "area": "conwy",
     "place": "Llandudno",
     "type": "festival",
-    "summary": "A popular early-May bank holiday event celebrating the Victorian era. Check the organiser's programme for attractions, parade details and timings.",
-    "url": "https://goanddiscover.wales/events/north-wales/"
+    "summary": "Llandudno’s 40th Victorian Extravaganza, with street entertainment, a fairground, vintage attractions, costumes and a grand parade. A major town-centre event with plenty for families. Check the organiser for the latest programme and ride prices.",
+    "url": "https://www.llandudnoevents.com/extravaganza/"
   },
   {
     "title": "FOCUS Wales",
@@ -96,8 +136,8 @@
     "area": "wrexham",
     "place": "Wrexham",
     "type": "festival",
-    "summary": "Multi-day music and arts festival across Wrexham. Some performances may be better suited to older audiences; check individual event age restrictions.",
-    "url": "https://goanddiscover.wales/events/north-wales/"
+    "summary": "A major multi-venue international music showcase across Wrexham, featuring emerging Welsh and international artists, film and industry events. Some performances have age restrictions, so check individual show details before booking.",
+    "url": "https://focuswales.com/"
   },
   {
     "title": "Caernarfon Food Festival",
@@ -130,14 +170,24 @@
     "url": "https://goanddiscover.wales/events/north-wales/"
   },
   {
+    "title": "Gottwood Festival",
+    "start": "2027-06-10",
+    "end": "2027-06-13",
+    "area": "anglesey",
+    "place": "Carreglwyd Estate, Anglesey",
+    "type": "festival",
+    "summary": "An independent electronic music festival in a woodland setting. Important: this is an adults-only event (18+), so it is not suitable for family visits with children. Included as a major North Wales event for adult visitors. Check ticket and travel information with the organiser.",
+    "url": "https://www.gottwood.co.uk/"
+  },
+  {
     "title": "Llangollen International Musical Eisteddfod",
     "start": "2027-07-07",
     "end": "2027-07-11",
     "area": "wrexham",
-    "place": "Llangollen",
+    "place": "Royal International Pavilion, Llangollen",
     "type": "festival",
-    "summary": "International celebration of music, dance and culture, marking its 80th anniversary in 2027. Check the programme for family-friendly performances.",
-    "url": "https://goanddiscover.wales/events/north-wales/"
+    "summary": "The 80th anniversary of this major international festival, bringing choirs, singers, musicians and dancers from around the world to Llangollen. The programme includes daytime competitions and performances, plus headline evening concerts. Check the official programme, age guidance and tickets before travelling.",
+    "url": "https://international-eisteddfod.co.uk/whats-on/eisteddfod-week/"
   },
   {
     "title": "Sesiwn Fawr Dolgellau",
@@ -150,6 +200,16 @@
     "url": "https://goanddiscover.wales/events/north-wales/"
   },
   {
+    "title": "Anglesey Summer Festival (Gŵyl Hâf Ynys Môn)",
+    "start": "2027-07-31",
+    "end": "2027-08-01",
+    "area": "anglesey",
+    "place": "Parc yr Odyn, Pentraeth, Anglesey",
+    "type": "festival",
+    "summary": "A summer food, drink and craft festival with more than 100 exhibitors, live music and family entertainment. Organisers have confirmed its return for 2027. Check the official website for programme and visitor details.",
+    "url": "https://theangleseysummerfestival.com/"
+  },
+  {
     "title": "Anglesey County Show",
     "start": "2027-08-10",
     "end": "2027-08-11",
@@ -158,5 +218,15 @@
     "type": "festival",
     "summary": "Agricultural show with livestock, horse classes and local produce. Check the show website for tickets, family activities and travel information.",
     "url": "https://goanddiscover.wales/events/north-wales/"
+  },
+  {
+    "title": "Mold Food & Drink Festival",
+    "start": "2027-09-18",
+    "end": "2027-09-19",
+    "area": "flintshire",
+    "place": "Mold, Flintshire",
+    "type": "festival",
+    "summary": "A major local food and drink festival celebrating producers, food stalls, live music and cookery. The 2027 dates are confirmed by the organisers. Check the official site for the programme, location details and ticket information as they are released.",
+    "url": "https://moldfoodfestival.co.uk/"
   }
 ]
