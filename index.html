@@ -28,7 +28,7 @@
 header{background:var(--navy);color:white;padding:36px 18px 28px}.wrap{max-width:1100px;margin:auto}.kicker{color:var(--mint);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
 h1{font-size:clamp(34px,7vw,58px);line-height:1.03;margin:9px 0}header p{max-width:690px;color:#e2eee9;margin:16px 0 0}
 nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}nav a,.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--mint);color:var(--navy);font-weight:800;text-decoration:none;cursor:pointer}
-nav a.alt{background:white}main{padding:22px 15px 45px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+nav a.alt{background:white}.nav-secondary{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff35}.nav-secondary a{background:transparent!important;color:#dce9e4!important;border:1px solid #8da39a;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:650}.nav-secondary a:hover{background:#ffffff16!important}main{padding:22px 15px 45px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
 h2{margin:0 0 10px;color:var(--navy);font-size:26px}.muted{color:#5a656d}.hero-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-top:18px}
 .photo{position:relative;overflow:hidden;border-radius:15px;height:210px;background:#dce6e2}.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo strong{position:absolute;left:12px;bottom:12px;color:white;background:#172c3bdc;padding:7px 10px;border-radius:8px}
@@ -40,7 +40,7 @@ select{width:100%;margin-top:5px;padding:11px;border:1px solid #bcc9c3;border-ra
 .card img{width:100%;height:135px;object-fit:cover;display:block;background:#e5ece8}.cardbody{padding:14px}.tag{display:inline-block;border-radius:99px;background:#e7f4ee;color:#205b48;padding:3px 9px;font-size:12px;font-weight:800}
 .card h3{color:var(--navy);margin:8px 0 5px;font-size:19px}.card p{margin:5px 0 10px;color:#46525a;font-size:14px}.card a{color:var(--green);font-weight:750;font-size:14px}
 .note{background:#eef8f4;border-left:4px solid #278466;padding:12px 14px;border-radius:8px}.links{display:flex;flex-wrap:wrap;gap:13px}.links a{color:var(--green);font-weight:750}
-footer{background:var(--navy);color:#e6efeb;padding:23px;text-align:center}
+footer{background:var(--navy);color:#ffffff;padding:23px;text-align:center}footer p{color:#ffffff}footer a,footer a:link,footer a:visited{color:#ffffff!important;text-decoration:underline;text-decoration-color:#b8e3d0;text-underline-offset:3px}footer a:hover,footer a:focus{color:#b8e3d0!important}
 @media(max-width:650px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid>div:first-child{grid-column:span 2}.hero-grid .photo{height:150px}.hero-grid>div:first-child .photo{height:auto;aspect-ratio:16/9}.hero-grid>div:first-child .photo img{height:100%}.panel{padding:16px}}
 
 .rating-line{font-size:13px;font-weight:700;color:#17634e;margin:4px 0}.review-link{display:inline-block;margin-top:9px;font-size:13px;font-weight:750;color:var(--green)}
@@ -145,7 +145,7 @@ button{font:inherit}
 </head><body><a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family days out in North Wales</h1></div></div>
 <p class="brand-tagline">Your perfect day out starts here.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#about">About</a><a class="alt" href="#whats-on">What's on</a><a class="alt" href="businesses.html">Advertise with us</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a></nav>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#whats-on">What's on</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a></nav><div class="nav-secondary" aria-label="More information"><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
@@ -247,7 +247,7 @@ button{font:inherit}
 </section>
 
 <section class="panel about-compact" id="about"><h2>Local knowledge. Family adventures.</h2>
-<div class="founder"><div><p>Hi, I'm <strong>Paul Darlington</strong>, founder of Family Fun Wales. I live in <strong>Kinmel Bay, near Rhyl</strong> and created this guide to help local families and visitors find enjoyable days out across North Wales.</p>
+<div class="founder"><div><p>Hi, I'm <strong>Paul Darlington</strong>, founder of Family Fun Wales. I live in <strong>North Wales</strong> and have a young family, so I have first-hand knowledge of the attractions and local area. I created this guide to help families and visitors find enjoyable days out across North Wales.</p>
 <p class="muted">From seaside attractions around Rhyl and Towyn to rainy-day activities, wildlife, castles and adventures in Eryri, the aim is simple: make it easier to find a day out everyone can enjoy.</p>
 <p class="muted">Family Fun Wales is an independent local guide. Always check attraction websites for the latest opening times, prices and booking information before travelling.</p><p><strong>Contact Paul:</strong> <a href="mailto:FamilyFunWales@icloud.com">FamilyFunWales@icloud.com</a></p></div>
 <div class="founder-mark"><strong>FAMILY FUN WALES</strong><span>Your perfect day out starts here.</span></div></div></section>
