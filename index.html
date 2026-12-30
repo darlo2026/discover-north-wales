@@ -62,9 +62,6 @@ footer{background:var(--navy);color:#ffffff;padding:23px;text-align:center}foote
 .partner-panel{background:var(--navy);color:white;border:0}
 .partner-panel h2{color:white}.partner-panel p{color:#e2eee9}.partner-panel .feature{background:#ffffff12;border-color:#ffffff35}.partner-panel .feature h3{color:var(--mint)}.partner-panel .feature p{color:#edf5f1}
 .partner-panel .btn{display:inline-block;margin-top:14px}
-.partner-panel a:not(.btn){color:var(--mint);text-decoration:underline;text-underline-offset:3px}
-.partner-panel .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.partner-panel .contact-actions .btn{margin-top:0}
 .partner-compact{padding:16px 18px;margin-top:18px;margin-bottom:14px}
 .partner-compact h2{font-size:19px;margin-bottom:7px}
 .partner-compact p{font-size:13px;line-height:1.45;margin:7px 0}
@@ -140,6 +137,22 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#172c3b;padding:10px 14px;border-radius:8px;z-index:1000}.skip-link:focus{left:10px}
 
+
+/* A55 live traffic homepage shortcut */
+.a55-traffic-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 16px;
+  background: #b8e6d4;
+  color: #17313c !important;
+  font-weight: 750;
+  text-decoration: none;
+  text-align: center;
+}
+.a55-traffic-link:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://familyfunwales.co.uk/#website","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","description":"An independent guide to family days out, attractions, events and travel across North Wales.","inLanguage":"en-GB","publisher":{"@id":"https://familyfunwales.co.uk/#organization"}},{"@type":"Organization","@id":"https://familyfunwales.co.uk/#organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","logo":{"@type":"ImageObject","url":"https://familyfunwales.co.uk/welsh-dragon.png"},"email":"FamilyFunWales@icloud.com"}]}</script>
 <!-- Google Analytics -->
@@ -148,7 +161,8 @@ button{font:inherit}
 </head><body><a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family days out in North Wales</h1></div></div>
 <p class="brand-tagline">Your perfect day out starts here.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#whats-on">What's on</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a></nav><div class="nav-secondary" aria-label="More information"><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div>
+<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#whats-on">What's on</a>
+<a href="a55-live-traffic.html" class="a55-traffic-link">A55 live traffic</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a></nav><div class="nav-secondary" aria-label="More information"><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
@@ -246,7 +260,7 @@ button{font:inherit}
 </div>
 <p>Family Fun Wales is an independent, growing local guide. We are happy to discuss suitable listings and promotional ideas, but do not promise visitor numbers or sales.</p><p>If you'd like to discuss a listing, please get in touch with Paul Darlington, founder of Family Fun Wales.</p>
 <p><strong>Email:</strong> <a href="mailto:FamilyFunWales@icloud.com">FamilyFunWales@icloud.com</a></p>
-<div class="contact-actions"><a class="btn" href="businesses.html">Advertise with us ↗</a><a class="btn" href="mailto:FamilyFunWales@icloud.com?subject=Family%20Fun%20Wales%20business%20enquiry">Email Family Fun Wales ↗</a></div>
+<a class="btn" href="businesses.html">Advertise with us ↗</a> <a href="mailto:FamilyFunWales@icloud.com?subject=Family%20Fun%20Wales%20business%20enquiry">Email Family Fun Wales</a>
 </section>
 
 <section class="panel about-compact" id="about"><h2>Local knowledge. Family adventures.</h2>
