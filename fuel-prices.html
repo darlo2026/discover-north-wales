@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Wales Fuel Prices | Family Fun Wales</title>
+<meta name="description" content="A manually updated guide to petrol and diesel prices at forecourts across North Wales, with station addresses and directions.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://familyfunwales.co.uk/fuel-prices.html">
+<style>
+:root{--navy:#172c3b;--mint:#b9e5d3;--paper:#f4f7f8;--ink:#1b2d3a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--navy);color:white;padding:26px 18px}header .wrap,main{max-width:960px;margin:auto}
+a{color:#176b9a}header a{color:white}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:4px 0 10px}
+main{padding:20px 14px 48px}.panel{background:white;border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 2px 12px #172c3b0d}
+.notice{border-left:5px solid #d39b25;padding:12px 15px;background:#fff8e8;border-radius:8px}
+.meta{color:#586874;font-size:14px}.steps li{margin:9px 0}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #dce3e7}th{background:#edf3f5}
+.actions{display:flex;gap:10px;flex-wrap:wrap} .btn{display:inline-block;background:var(--mint);color:var(--navy);font-weight:700;padding:12px 17px;border-radius:9px;text-decoration:none}
+@media(max-width:600px){.panel{padding:17px}table{font-size:14px}th,td{padding:9px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p><a href="index.html">← Family Fun Wales home</a></p>
+<h1>North Wales fuel prices</h1>
+<p>Compare petrol and diesel prices around the North Wales coast and beyond.</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>Latest price update</h2>
+<p class="notice"><strong>Prices will appear here after the first CSV update.</strong> This page is manually updated, not a live feed. We show the date of the latest file so visitors can judge how current the prices are.</p>
+<p class="meta">Last updated: Awaiting first update</p>
+</section>
+<section class="panel">
+<h2>Fuel prices by area</h2>
+<p>When the latest Government Fuel Finder CSV has been added, stations will be listed from lowest price to highest for each fuel type. No sample or estimated prices are shown.</p>
+<table>
+<thead><tr><th>Area</th><th>Petrol</th><th>Diesel</th></tr></thead>
+<tbody>
+<tr><td>Rhyl &amp; Towyn</td><td>Awaiting update</td><td>Awaiting update</td></tr>
+<tr><td>Prestatyn &amp; Abergele</td><td>Awaiting update</td><td>Awaiting update</td></tr>
+<tr><td>Colwyn Bay &amp; Llandudno</td><td>Awaiting update</td><td>Awaiting update</td></tr>
+<tr><td>Conwy &amp; surrounding area</td><td>Awaiting update</td><td>Awaiting update</td></tr>
+</tbody></table>
+</section>
+<section class="panel">
+<h2>How this page is updated</h2>
+<ol class="steps">
+<li>Download the latest forecourt price CSV from the Government Fuel Finder email.</li>
+<li>Upload the CSV here in ChatGPT.</li>
+<li>The station list and prices will be sorted and checked, then a replacement website file will be prepared.</li>
+<li>Upload the replacement <code>fuel-prices.html</code> to the root of the Family Fun Wales GitHub repository.</li>
+</ol>
+<p class="meta">Prices are supplied by fuel retailers and may change after publication. Check the forecourt's displayed price before buying fuel.</p>
+<div class="actions"><a class="btn" href="https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email" target="_blank" rel="noopener">Government Fuel Finder information ↗</a><a class="btn" href="a55-live-traffic.html">A55 live traffic ↗</a></div>
+</section>
+</main>
+</body></html>
