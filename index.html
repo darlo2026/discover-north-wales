@@ -156,7 +156,7 @@ button{font:inherit}
 </head><body><a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family Fun Wales: family days out in North Wales</h1></div></div>
 <p class="brand-tagline">Your perfect day out starts here.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<!-- Repeated hero tiles removed: the shortcut grid below is the single navigation set. -->
+<div class="hero-actions"><a href="#planner">Find a day out →</a><a class="secondary" href="free-days-out-north-wales.html">Free family days out</a><a class="secondary" href="rainy-day-activities-north-wales.html">Rainy-day ideas</a></div>
 <nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#whats-on">What's on</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a><a href="fuel-prices.html">North Wales fuel prices</a><a href="a55-live-traffic.html">A55 live traffic</a></nav><div class="nav-secondary" aria-label="More information"><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
@@ -173,7 +173,7 @@ button{font:inherit}
 </div>
 
 <section class="panel" id="planner">
-<h2>Plan your day out</h2><p class="muted">Search 325 North Wales places and activities. Filter by area, activity, budget and weather to find a day out that suits your family. Includes 134 existing entries and 191 new discovery listings. New listings are flagged for checking before a visit.</p>
+<h2>Plan your day out</h2><p class="muted">Search 326 North Wales places and activities. Filter by area, activity, budget and weather to find a day out that suits your family. Includes 134 existing entries and 191 new discovery listings. New listings are flagged for checking before a visit.</p>
 <div class="filters">
 <div class="filter-search"><label for="keyword">Search attractions, activities or towns</label><input id="keyword" type="search" placeholder="Try Rhyl, beach, castle, railway…"></div>
 <div><label for="area">Area</label><select id="area"><option value="all">All North Wales</option><option value="coast">Rhyl, Towyn &amp; coast</option><option value="conwy">Conwy &amp; Llandudno</option><option value="pwllheli">Pwllheli &amp; Llŷn Peninsula</option><option value="caernarfon">Caernarfon</option><option value="beaumaris">Beaumaris &amp; Anglesey</option><option value="barmouth">Barmouth</option><option value="mold">Mold &amp; Clwydian Range</option><option value="wrexham">Wrexham</option><option value="anglesey">Rest of Anglesey</option><option value="eryri">Gwynedd &amp; Eryri</option><option value="inland">Inland North Wales</option></select></div>
@@ -222,7 +222,7 @@ button{font:inherit}
   <p class="event-disclaimer">Past events are hidden automatically. Listings are curated and updated manually, not a live feed; dates, availability, prices and suitability can change. Follow the source link to confirm details with the organiser.</p>
   <div class="event-directory-links"><a href="https://www.northwalesevents.com/events/" target="_blank" rel="noopener">More family events at North Wales Events ↗</a><a href="https://www.gonorthwales.co.uk/whats-on/events" target="_blank" rel="noopener">More events at Go North Wales ↗</a></div>
 </section>
-<section class="panel" id="attractions"><div class="cards" id="results" hidden></div><h2>Explore family days out</h2><p class="muted">Browse family attractions, beaches, wildlife, heritage and outdoor places across North Wales. Use the planner to narrow ideas by area, activity, budget and weather, or open the full directory below.</p><p class="muted directory-note">Listings include family-planning prompts for age suitability, likely visit length, costs, parking and facilities. Treat estimates as planning guidance, not guarantees: check current details with the official provider before travelling. Use the age and access information on each attraction’s own website when making your decision.</p><p class="directory-links"><a href="family-day-out-itineraries.html">Browse suggested family itineraries ↗</a><a href="local-businesses.html">Explore local food &amp; family businesses ↗</a><a href="businesses.html">List your business ↗</a></p><button class="btn dark" id="browse" type="button" aria-expanded="false">Browse all 325 places ↓</button><p id="browse-note" class="muted" style="font-size:13px;margin:8px 0 0">Browse the 325-place directory below, or use the planner to narrow it by area, activity, budget and weather.</p></section>
+<section class="panel" id="attractions"><div class="cards" id="results" hidden></div><h2>Explore family days out</h2><p class="muted">Browse family attractions, beaches, wildlife, heritage and outdoor places across North Wales. Use the planner to narrow ideas by area, activity, budget and weather, or open the full directory below.</p><p class="muted directory-note">Listings include family-planning prompts for age suitability, likely visit length, costs, parking and facilities. Treat estimates as planning guidance, not guarantees: check current details with the official provider before travelling. Use the age and access information on each attraction’s own website when making your decision.</p><p class="directory-links"><a href="family-day-out-itineraries.html">Browse suggested family itineraries ↗</a><a href="local-businesses.html">Explore local food &amp; family businesses ↗</a><a href="businesses.html">List your business ↗</a></p><button class="btn dark" id="browse" type="button" aria-expanded="false">Browse all 326 places ↓</button><p id="browse-note" class="muted" style="font-size:13px;margin:8px 0 0">Browse the 326-place directory below, or use the planner to narrow it by area, activity, budget and weather.</p></section>
 
 
 <section class="panel" id="area-guides" aria-labelledby="area-guides-title">
@@ -323,7 +323,7 @@ document.getElementById("plan").addEventListener("click",()=>{document.getElemen
 document.getElementById("browse").addEventListener("click",()=>{
  const root=document.getElementById("results"),btn=document.getElementById("browse"),note=document.getElementById("browse-note");
  if(root.hidden){renderCards(places);btn.textContent="Hide attraction listings ↑";btn.setAttribute("aria-expanded","true");note.textContent=`Showing ${places.length} places and activities across North Wales. Some new discovery listings still need provider checks; confirm opening, suitability, prices and booking before travelling.`;}
- else{root.hidden=true;btn.textContent="Browse all 325 places ↓";btn.setAttribute("aria-expanded","false");note.textContent="Browse the 325-place directory below, or use the planner to narrow it by area, activity, budget and weather.";}
+ else{root.hidden=true;btn.textContent="Browse all 326 places ↓";btn.setAttribute("aria-expanded","false");note.textContent="Browse the 326-place directory below, or use the planner to narrow it by area, activity, budget and weather.";}
 });
 document.getElementById("surprise").addEventListener("click",()=>{
  const p=places[Math.floor(Math.random()*places.length)];
@@ -454,6 +454,24 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
   const replacement = button.cloneNode(true);
   button.replaceWith(replacement);
 
+  const floating = document.createElement('button');
+  floating.type = 'button';
+  floating.textContent = 'Hide attraction listings ↑';
+  floating.setAttribute('aria-label', 'Hide attraction listings and return to the directory heading');
+  floating.style.cssText = 'display:none;position:fixed;z-index:9999;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;margin:auto;padding:15px 18px;border:0;border-radius:14px;background:#173041;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;box-shadow:0 5px 24px rgba(0,0,0,.24);';
+  document.body.appendChild(floating);
+
+  function hideListings() {
+    root.hidden = true;
+    root.style.display = '';
+    replacement.textContent = 'Browse all places ↓';
+    replacement.setAttribute('aria-expanded', 'false');
+    note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
+    floating.style.display = 'none';
+    document.getElementById('attractions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  floating.addEventListener('click', hideListings);
+
   replacement.addEventListener('click', function () {
     try {
       if (root.hidden || root.children.length === 0) {
@@ -487,6 +505,7 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
         replacement.textContent = 'Hide attraction listings ↑';
         replacement.setAttribute('aria-expanded', 'true');
         note.textContent = `Showing ${places.length} places and activities across North Wales. Check current opening, suitability, prices and booking with each provider.`;
+        floating.style.display = 'block';
         root.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         root.hidden = true;
@@ -494,6 +513,8 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
         replacement.textContent = 'Browse all places ↓';
         replacement.setAttribute('aria-expanded', 'false');
         note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
+        floating.style.display = 'none';
+        document.getElementById('attractions').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } catch (error) {
       root.hidden = false;
