@@ -415,6 +415,14 @@ header .hero-grid{display:none}
  .scenic-nav .more-nav{grid-column:1/-1}
 }
 
+
+/* Mobile polish: keep the directory collapse control in document flow, never over cards. */
+#event-filter{background:#e9efec!important;color:var(--navy)!important;border:0!important;box-shadow:none!important}
+#event-filter:hover,#event-filter:focus-visible{background:#dce8e2!important;color:var(--navy)!important}
+#event-reset{background:#e9efec!important;color:var(--navy)!important}
+#event-filter,#event-reset{min-height:46px;border-radius:12px;font-weight:750}
+@media(max-width:650px){#event-filter,#event-reset{width:100%;text-align:center}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://familyfunwales.co.uk/#website","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","description":"An independent guide to family days out, attractions, events and travel across North Wales.","inLanguage":"en-GB","publisher":{"@id":"https://familyfunwales.co.uk/#organization"}},{"@type":"Organization","@id":"https://familyfunwales.co.uk/#organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","logo":{"@type":"ImageObject","url":"https://familyfunwales.co.uk/welsh-dragon.png"},"email":"FamilyFunWales@icloud.com"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can we find free family days out in North Wales?","acceptedAnswer":{"@type":"Answer","text":"Start with the free and low-cost guide and use the day-out planner to filter for free activities. Parking, refreshments and optional activities may still cost money."}},{"@type":"Question","name":"What can we do with children when it rains?","acceptedAnswer":{"@type":"Answer","text":"Use the rainy-day guide and planner to find indoor activities. Confirm opening times, booking requirements and age suitability with the attraction."}},{"@type":"Question","name":"Are attraction prices and opening times guaranteed to be current?","acceptedAnswer":{"@type":"Answer","text":"No. Providers can change prices, opening hours and availability. Confirm details with the attraction before travelling."}}]}</script>
@@ -768,8 +776,8 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
   const floating=document.createElement('button');
   floating.type='button';floating.textContent='Hide attraction listings ↑';
   floating.setAttribute('aria-label','Hide attraction listings and return to the directory heading');
-  floating.style.cssText='display:none;position:fixed;z-index:9999;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;margin:auto;padding:15px 18px;border:0;border-radius:14px;background:#173041;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;box-shadow:0 5px 24px rgba(0,0,0,.24)';
-  document.body.appendChild(floating);
+  floating.style.cssText='display:none;position:static;width:100%;max-width:none;margin:14px 0;padding:14px 18px;border:0;border-radius:14px;background:#173041;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;box-shadow:none;cursor:pointer';
+  root.parentNode.insertBefore(floating,root);
 
   const $=id=>document.getElementById(id);
   const areaNames={coast:"Rhyl, Towyn & the coast",conwy:"Conwy & Llandudno",pwllheli:"Llŷn Peninsula",caernarfon:"Caernarfon",beaumaris:"Beaumaris & Anglesey",barmouth:"Barmouth",mold:"Mold & Clwydian Range",wrexham:"Wrexham",anglesey:"Anglesey",eryri:"Gwynedd & Eryri",inland:"Inland North Wales"};
