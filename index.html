@@ -190,6 +190,49 @@ button{font:inherit}
 #results .card-practical p{margin:5px 0}
 @media(max-width:520px){.directory-tools{grid-template-columns:1fr 1fr}.directory-tools label{font-size:12px}.directory-tools input,.directory-tools select{font-size:14px;padding:10px}}
 
+
+/* Refreshed homepage hero: calmer hierarchy, fewer competing buttons */
+header{padding:30px 22px 26px}
+header>.wrap{max-width:1040px}
+.brand-row{display:flex;align-items:center;gap:24px}
+.brand-dragon{width:150px;height:150px;object-fit:contain;flex:0 0 auto}
+.brand-copy{min-width:0}
+.brand-copy .kicker{font-size:13px;letter-spacing:4px;margin-bottom:10px}
+.brand-copy h1{max-width:720px;font-size:clamp(34px,5.2vw,56px);line-height:1.04;letter-spacing:-1.4px;margin:0}
+header .brand-tagline{font-size:clamp(20px,2.5vw,25px);font-weight:650;margin:24px 0 6px;color:#f1f7f4}
+header .brand-tagline+p{font-size:17px;max-width:720px;line-height:1.65;color:#d8e5e0;margin:8px 0 20px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 20px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:13px 21px;border-radius:13px;background:var(--mint);color:var(--navy);font-weight:850;text-decoration:none}
+.hero-actions a.secondary{background:#fff;color:var(--navy);border:1px solid #dbe8e2}
+.hero-actions a:hover{transform:translateY(-1px);filter:brightness(.97)}
+header nav{display:flex;gap:9px;flex-wrap:wrap;margin:0;padding-top:16px;border-top:1px solid #ffffff30}
+header nav a,header nav a.alt{padding:9px 14px;border-radius:10px;background:#294252;color:#f4f8f6;border:1px solid #526977;font-size:14px}
+header nav a:hover,header nav a:focus-visible{background:var(--mint);color:var(--navy)}
+.more-nav{margin-top:12px}
+.more-nav summary{display:inline-flex;align-items:center;gap:8px;color:#dceae4;font-size:14px;font-weight:700;cursor:pointer;padding:7px 0}
+.more-nav summary:hover{color:var(--mint)}
+.more-nav-links{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 2px}
+.more-nav-links a{color:#e4eee9;text-decoration:none;border:1px solid #617582;border-radius:9px;padding:7px 11px;font-size:13px}
+.more-nav-links a:hover{background:#294252}
+.nav-secondary{display:none}
+.hero-grid{margin-top:24px;gap:14px}
+.hero-grid .photo{height:190px}
+@media(max-width:650px){
+ header{padding:25px 18px 22px}
+ .brand-row{gap:13px;align-items:center}
+ .brand-dragon{width:84px;height:84px}
+ .brand-copy .kicker{font-size:10px;letter-spacing:2.5px;margin-bottom:5px}
+ .brand-copy h1{font-size:clamp(27px,7.5vw,38px);line-height:1.05;letter-spacing:-.7px}
+ header .brand-tagline{font-size:20px;margin-top:21px}
+ header .brand-tagline+p{font-size:15px;line-height:1.6;margin-bottom:16px}
+ .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+ .hero-actions a{min-height:48px;padding:11px 10px;font-size:14px;text-align:center}
+ header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ header nav a,header nav a.alt{text-align:center;padding:11px 8px;font-size:14px}
+ .more-nav summary{font-size:13px}
+ .hero-grid{margin-top:19px}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://familyfunwales.co.uk/#website","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","description":"An independent guide to family days out, attractions, events and travel across North Wales.","inLanguage":"en-GB","publisher":{"@id":"https://familyfunwales.co.uk/#organization"}},{"@type":"Organization","@id":"https://familyfunwales.co.uk/#organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","logo":{"@type":"ImageObject","url":"https://familyfunwales.co.uk/welsh-dragon.png"},"email":"FamilyFunWales@icloud.com"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can we find free family days out in North Wales?","acceptedAnswer":{"@type":"Answer","text":"Start with the free and low-cost guide and use the day-out planner to filter for free activities. Parking, refreshments and optional activities may still cost money."}},{"@type":"Question","name":"What can we do with children when it rains?","acceptedAnswer":{"@type":"Answer","text":"Use the rainy-day guide and planner to find indoor activities. Confirm opening times, booking requirements and age suitability with the attraction."}},{"@type":"Question","name":"Are attraction prices and opening times guaranteed to be current?","acceptedAnswer":{"@type":"Answer","text":"No. Providers can change prices, opening hours and availability. Confirm details with the attraction before travelling."}}]}</script>
@@ -199,8 +242,9 @@ button{font:inherit}
 </head><body><a class="skip-link" href="#main-content">Skip to main content</a>
 <header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family Fun Wales: family days out in North Wales</h1></div></div>
 <p class="brand-tagline">Your perfect day out starts here.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
-<div class="hero-actions"><a href="#planner">Find a day out →</a><a class="secondary" href="free-days-out-north-wales.html">Free family days out</a><a class="secondary" href="rainy-day-activities-north-wales.html">Rainy-day ideas</a></div>
-<nav><a href="#planner">Plan a day out</a><a class="alt" href="#attractions">Explore attractions</a><a class="alt" href="family-day-out-itineraries.html">Family itineraries</a><a class="alt" href="local-businesses.html">Local businesses</a><a class="alt" href="#eryri-routes">Yr Wyddfa walks</a><a class="alt" href="#travel">Bus &amp; train</a><a class="alt" href="#whats-on">What's on</a><a href="best-beaches-north-wales.html">Best beaches in North Wales</a><a href="fuel-prices.html">North Wales fuel prices</a><a href="a55-live-traffic.html">A55 live traffic</a></nav><div class="nav-secondary" aria-label="More information"><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div>
+<div class="hero-actions"><a class="primary" href="#planner">Plan your family day out <span aria-hidden="true">→</span></a><a class="secondary" href="#attractions">Browse attractions</a></div>
+<nav aria-label="Main navigation"><a href="#planner">Plan a day out</a><a href="#attractions">Attractions</a><a href="#whats-on">What's on</a><a href="local-businesses.html">Local businesses</a></nav>
+<details class="more-nav"><summary>More ways to explore North Wales</summary><div class="more-nav-links"><a href="free-days-out-north-wales.html">Free family days out</a><a href="rainy-day-activities-north-wales.html">Rainy-day ideas</a><a href="family-day-out-itineraries.html">Family itineraries</a><a href="#eryri-routes">Yr Wyddfa walks</a><a href="#travel">Bus &amp; train</a><a href="best-beaches-north-wales.html">Best beaches</a><a href="fuel-prices.html">Fuel prices</a><a href="a55-live-traffic.html">A55 live traffic</a><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div></details>
 <div class="hero-grid">
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rhyl%20Promenade%20-%20panoramio.jpg" alt="Rhyl promenade and beach"><strong>Rhyl seaside</strong></div><div class="credit">Photo: Joe Blundell, CC BY-SA 3.0, via Wikimedia Commons</div></div>
 <div><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg" alt="Yr Wyddfa mountain"><strong>Yr Wyddfa</strong></div><div class="credit">Photo: Hefin Owen, CC BY-SA 2.0, via Wikimedia Commons</div></div>
