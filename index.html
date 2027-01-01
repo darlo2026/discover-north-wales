@@ -168,6 +168,28 @@ button{font:inherit}
   color: #46545d;
 }
 
+
+/* Searchable attraction directory */
+.directory-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 14px;padding:14px;background:#f3f7f5;border:1px solid #d8e5df;border-radius:16px}
+.directory-tools[hidden]{display:none!important}
+.directory-tools label{display:flex;flex-direction:column;gap:6px;color:#1b3040;font-size:13px;font-weight:700}
+.directory-tools input,.directory-tools select{width:100%;min-width:0;padding:12px;border:1px solid #b9cbc3;border-radius:10px;background:#fff;color:#1b3040;font:inherit;font-size:15px}
+.directory-tools .search-field{grid-column:1/-1}
+.directory-tools .tool-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.directory-tools button{padding:11px 16px;border:0;border-radius:10px;background:#173041;color:#fff;font-weight:700}
+.directory-tools .directory-count{grid-column:1/-1;margin:0;color:#40515a;font-size:13px}
+#results.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+#results .card{overflow:hidden;border:1px solid #d8e3de;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(20,45,55,.06)}
+#results .card-visual{height:112px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0f1e9,#e8eff5);font-size:42px}
+#results .cardbody{padding:16px}
+#results .cardbody h3{margin:9px 0 6px;color:#173041;font-size:19px;line-height:1.25}
+#results .card-area{font-weight:700}
+#results .card-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#results .card-meta span{padding:6px 9px;border-radius:20px;background:#edf5f1;color:#244d40;font-size:12px}
+#results .card-practical{padding:11px 13px;border-radius:12px;background:#f5f7f6;color:#46545d;font-size:13px}
+#results .card-practical p{margin:5px 0}
+@media(max-width:520px){.directory-tools{grid-template-columns:1fr 1fr}.directory-tools label{font-size:12px}.directory-tools input,.directory-tools select{font-size:14px;padding:10px}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://familyfunwales.co.uk/#website","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","description":"An independent guide to family days out, attractions, events and travel across North Wales.","inLanguage":"en-GB","publisher":{"@id":"https://familyfunwales.co.uk/#organization"}},{"@type":"Organization","@id":"https://familyfunwales.co.uk/#organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","logo":{"@type":"ImageObject","url":"https://familyfunwales.co.uk/welsh-dragon.png"},"email":"FamilyFunWales@icloud.com"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can we find free family days out in North Wales?","acceptedAnswer":{"@type":"Answer","text":"Start with the free and low-cost guide and use the day-out planner to filter for free activities. Parking, refreshments and optional activities may still cost money."}},{"@type":"Question","name":"What can we do with children when it rains?","acceptedAnswer":{"@type":"Answer","text":"Use the rainy-day guide and planner to find indoor activities. Confirm opening times, booking requirements and age suitability with the attraction."}},{"@type":"Question","name":"Are attraction prices and opening times guaranteed to be current?","acceptedAnswer":{"@type":"Answer","text":"No. Providers can change prices, opening hours and availability. Confirm details with the attraction before travelling."}}]}</script>
@@ -458,87 +480,106 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
 })();
 </script>
 
+
+
+
 <script>
-/* Attraction directory recovery: give the directory its own click handler. */
-(function () {
-  const button = document.getElementById('browse');
-  const root = document.getElementById('results');
-  const note = document.getElementById('browse-note');
-  if (!button || !root || !note) return;
+/* Family Fun Wales: searchable, filterable attraction directory */
+(function(){
+  const root=document.getElementById('results');
+  const browse=document.getElementById('browse');
+  const note=document.getElementById('browse-note');
+  if(!root||!browse||!Array.isArray(places)) return;
 
-  const replacement = button.cloneNode(true);
-  button.replaceWith(replacement);
-
-  const floating = document.createElement('button');
-  floating.type = 'button';
-  floating.textContent = 'Hide attraction listings ↑';
-  floating.setAttribute('aria-label', 'Hide attraction listings and return to the directory heading');
-  floating.style.cssText = 'display:none;position:fixed;z-index:9999;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;margin:auto;padding:15px 18px;border:0;border-radius:14px;background:#173041;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;box-shadow:0 5px 24px rgba(0,0,0,.24);';
+  const tools=document.createElement('div');
+  tools.className='directory-tools';
+  tools.hidden=true;
+  tools.innerHTML=`
+    <label class="search-field">Search attractions
+      <input id="directory-search" type="search" placeholder="Try zoo, beach, castle, soft play…" autocomplete="off">
+    </label>
+    <label>Area
+      <select id="directory-area"><option value="all">All North Wales</option>
+      <option value="coast">Rhyl, Towyn & coast</option><option value="conwy">Conwy & Llandudno</option>
+      <option value="anglesey">Anglesey</option><option value="beaumaris">Beaumaris</option>
+      <option value="caernarfon">Caernarfon</option><option value="eryri">Gwynedd & Eryri</option>
+      <option value="pwllheli">Llŷn Peninsula</option><option value="barmouth">Barmouth</option>
+      <option value="mold">Mold & Clwydian Range</option><option value="wrexham">Wrexham</option>
+      <option value="inland">Inland North Wales</option></select>
+    </label>
+    <label>Type
+      <select id="directory-type"><option value="all">All activities</option>
+      <option value="adventure">Adventure</option><option value="beach">Beaches</option>
+      <option value="food">Food & drink</option><option value="funfair">Funfairs</option>
+      <option value="history">Heritage</option><option value="indoor">Indoor</option>
+      <option value="nature">Nature & wildlife</option><option value="railway">Railways</option>
+      <option value="softplay">Soft play</option></select>
+    </label>
+    <label>Budget
+      <select id="directory-cost"><option value="all">Any budget</option><option value="free">Free</option><option value="paid">Paid</option><option value="check">Check price</option></select>
+    </label>
+    <label>Weather
+      <select id="directory-weather"><option value="all">Any weather</option><option value="wet">Rainy-day friendly</option><option value="dry">Best in dry weather</option></select>
+    </label>
+    <div class="tool-actions"><button type="button" id="directory-reset">Clear filters</button></div>
+    <p class="directory-count" id="directory-count" aria-live="polite"></p>`;
+  root.parentNode.insertBefore(tools,root);
+  const floating=document.createElement('button');
+  floating.type='button';floating.textContent='Hide attraction listings ↑';
+  floating.setAttribute('aria-label','Hide attraction listings and return to the directory heading');
+  floating.style.cssText='display:none;position:fixed;z-index:9999;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:520px;margin:auto;padding:15px 18px;border:0;border-radius:14px;background:#173041;color:#fff;font:700 16px system-ui,-apple-system,sans-serif;box-shadow:0 5px 24px rgba(0,0,0,.24)';
   document.body.appendChild(floating);
 
-  function hideListings() {
-    root.hidden = true;
-    root.style.display = 'none';
-    replacement.textContent = 'Browse all places ↓';
-    replacement.setAttribute('aria-expanded', 'false');
-    note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
-    floating.style.display = 'none';
-    document.getElementById('attractions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const $=id=>document.getElementById(id);
+  const areaNames={coast:"Rhyl, Towyn & the coast",conwy:"Conwy & Llandudno",pwllheli:"Llŷn Peninsula",caernarfon:"Caernarfon",beaumaris:"Beaumaris & Anglesey",barmouth:"Barmouth",mold:"Mold & Clwydian Range",wrexham:"Wrexham",anglesey:"Anglesey",eryri:"Gwynedd & Eryri",inland:"Inland North Wales"};
+  const icons={adventure:"🧗",beach:"🏖️",food:"🍽️",funfair:"🎡",history:"🏰",indoor:"☔",nature:"🌿",railway:"🚂",softplay:"🧸"};
+  function render(list){
+    root.replaceChildren();
+    list.forEach(p=>{
+      const card=document.createElement('article');card.className='card';
+      if(p.image){
+        const img=document.createElement('img');img.loading='lazy';img.src=p.image;img.alt=p.name+' photograph';
+        img.onerror=()=>img.replaceWith(makeVisual(p));card.append(img);
+      }else card.append(makeVisual(p));
+      const body=document.createElement('div');body.className='cardbody';
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=p.cost==='free'?'Free':p.cost==='paid'?'Paid':'Check price';
+      const title=document.createElement('h3');title.textContent=p.name;
+      const area=document.createElement('p');area.className='muted card-area';area.textContent=areaNames[p.area]||'North Wales';
+      const desc=document.createElement('p');desc.textContent=p.description||'Check visitor information with the provider.';
+      const meta=document.createElement('div');meta.className='card-meta';
+      const age=document.createElement('span');age.textContent=p.familyFit||'Age suitability: check provider guidance';
+      const duration=document.createElement('span');duration.textContent=p.type==='food'?'Allow 45–90 min (estimate)':p.type==='history'?'Allow 1–2 hrs (estimate)':'Allow 1–3 hrs (estimate)';
+      meta.append(age,duration);
+      const link=document.createElement('a');link.href=p.url||'#';link.target='_blank';link.rel='noopener';link.textContent=p.reviewStatus==='check'?'Find on map ↗':'Official / visitor information ↗';
+      const practical=document.createElement('div');practical.className='card-practical';
+      const cost=document.createElement('p');cost.textContent='Cost: '+(p.cost==='free'?'No admission charge listed; check parking and extras':p.cost==='paid'?'Paid; check current prices with provider':'Check current prices with provider');
+      const parking=document.createElement('p');parking.textContent='Parking and facilities: check current arrangements with the provider.';
+      practical.append(cost,parking);
+      body.append(tag,title,area,desc,meta,practical,link);
+      if(p.detailPage){const guide=document.createElement('a');guide.className='review-link';guide.href=p.detailPage;guide.textContent='Read our family guide →';guide.style.display='block';guide.style.marginTop='.6rem';body.append(guide);}
+      const reviews=document.createElement('a');reviews.className='review-link';reviews.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name);reviews.target='_blank';reviews.rel='noopener';reviews.textContent='See visitor photos & reviews ↗';body.append(reviews);
+      card.append(body);root.append(card);
+    });
   }
-  floating.addEventListener('click', hideListings);
-
-  replacement.addEventListener('click', function () {
-    try {
-      if (root.hidden || root.children.length === 0) {
-        if (typeof places === 'undefined' || !Array.isArray(places)) {
-          throw new Error('The attraction data is not available on this page.');
-        }
-        if (typeof renderCards === 'function') {
-          renderCards(places);
-        } else {
-          root.replaceChildren();
-          places.forEach(function (p) {
-            const card = document.createElement('article');
-            card.className = 'card';
-            const body = document.createElement('div');
-            body.className = 'cardbody';
-            const title = document.createElement('h3');
-            title.textContent = p.name || 'North Wales attraction';
-            const description = document.createElement('p');
-            description.textContent = p.description || 'Check visitor information with the provider.';
-            const link = document.createElement('a');
-            link.href = p.url || '#';
-            link.textContent = 'Visitor information ↗';
-            body.append(title, description, link);
-            card.append(body);
-            root.append(card);
-          });
-          root.hidden = false;
-        }
-        root.hidden = false;
-        root.style.display = 'grid';
-        replacement.textContent = 'Hide attraction listings ↑';
-        replacement.setAttribute('aria-expanded', 'true');
-        note.textContent = `Showing ${places.length} places and activities across North Wales. Check current opening, suitability, prices and booking with each provider.`;
-        floating.style.display = 'block';
-        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        root.hidden = true;
-        root.style.display = 'none';
-        replacement.textContent = 'Browse all places ↓';
-        replacement.setAttribute('aria-expanded', 'false');
-        note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
-        floating.style.display = 'none';
-        document.getElementById('attractions').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    } catch (error) {
-      root.hidden = false;
-      root.style.display = 'block';
-      root.textContent = 'Sorry, the attraction list could not be displayed. Please refresh the page and try again.';
-      note.textContent = error.message;
-      console.error('Family Fun Wales attraction directory:', error);
-    }
+  function makeVisual(p){
+    const visual=document.createElement('div');visual.className='card-visual';visual.setAttribute('aria-hidden','true');visual.textContent=icons[p.type]||'📍';return visual;
+  }
+  function apply(){
+    const q=$('directory-search').value.trim().toLowerCase(),area=$('directory-area').value,type=$('directory-type').value,cost=$('directory-cost').value,weather=$('directory-weather').value;
+    const found=places.filter(p=>(!q||(p.name+' '+(p.description||'')+' '+p.area+' '+p.type).toLowerCase().includes(q))&&(area==='all'||p.area===area)&&(type==='all'||p.type===type)&&(cost==='all'||p.cost===cost)&&(weather==='all'||p.weather==='all'||p.weather===weather));
+    render(found);$('directory-count').textContent=`Showing ${found.length} of ${places.length} places and activities.`;
+    note.textContent=`Showing ${found.length} of ${places.length} places and activities. Check current opening, suitability, prices and booking with each provider.`;
+  }
+  ['directory-search','directory-area','directory-type','directory-cost','directory-weather'].forEach(id=>$(id).addEventListener(id==='directory-search'?'input':'change',apply));
+  $('directory-reset').addEventListener('click',()=>{$('directory-search').value='';['directory-area','directory-type','directory-cost','directory-weather'].forEach(id=>$(id).value='all');apply();});
+  const b=browse.cloneNode(true);browse.replaceWith(b);
+  b.addEventListener('click',()=>{
+    const opening=root.hidden||tools.hidden;
+    if(opening){tools.hidden=false;root.hidden=false;root.style.display='grid';apply();b.textContent='Hide attraction listings ↑';b.setAttribute('aria-expanded','true');floating.style.display='block';tools.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    else{tools.hidden=true;root.hidden=true;root.style.display='none';b.textContent='Browse all 326 places ↓';b.setAttribute('aria-expanded','false');floating.style.display='none';note.textContent='Browse the 326-place directory or use the planner to narrow ideas.';document.getElementById('attractions').scrollIntoView({behavior:'smooth',block:'start'});}
   });
+  const floating=document.querySelector('body > button[aria-label*="Hide attraction listings"]');
+  floating.addEventListener('click',()=>{tools.hidden=true;root.hidden=true;root.style.display='none';b.textContent='Browse all 326 places ↓';b.setAttribute('aria-expanded','false');floating.style.display='none';note.textContent='Browse the 326-place directory or use the planner to narrow ideas.';document.getElementById('attractions').scrollIntoView({behavior:'smooth',block:'start'});});
 })();
 </script>
 
