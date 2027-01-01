@@ -254,12 +254,6 @@ button{font:inherit}
 </section>
 
 <section class="panel" id="travel"><h2>Getting around North Wales</h2><p>North Wales is served by local bus and rail networks, with services connecting coastal towns, attractions and walking areas. Routes, timetables and ticket options can change, especially during school holidays and festive periods.</p><div class="note"><strong>Arriva service 12: Rhyl to Llandudno</strong><p>The coastal route serves towns and villages including Kinmel Bay, Towyn, Abergele and Colwyn Bay. Check the operator’s live timetable for the date and direction you plan to travel.</p><p><a href="https://www.arrivabus.co.uk/services/ACY_RHY_12" target="_blank" rel="noopener">Check Arriva service 12 timetable and updates ↗</a></p></div><div class="note"><strong>Travel by train with Transport for Wales</strong><p>The North Wales Coast Line runs through Prestatyn, Rhyl, Abergele and Pensarn, Colwyn Bay, Llandudno Junction, Conwy and Bangor, continuing across Anglesey to Holyhead. It is a handy way to explore the coast without driving.</p><p>At Llandudno Junction, change for the Conwy Valley Line towards Betws-y-coed and Blaenau Ffestiniog. The Wrexham and Bidston line also connects communities including Shotton, Buckley and Wrexham, with links towards Liverpool.</p><p>From Rhyl and Prestatyn, trains connect with Chester and onward services towards Liverpool, Manchester and beyond. Check the route and any changes before travelling.</p><p><a href="https://tfw.wales/places/our-network-map" target="_blank" rel="noopener">View the Transport for Wales rail network map ↗</a> · <a href="https://tfw.wales/plan-a-journey" target="_blank" rel="noopener">Plan a train journey ↗</a> · <a href="https://tfw.wales/ways-to-travel/rail/ticket-types/pay-as-you-go/north-wales" target="_blank" rel="noopener">North Wales pay-as-you-go rail tickets ↗</a></p></div><p><strong>Plan and check your journey</strong></p><div class="links"><a href="https://www.arrivabus.co.uk/wales/bus-travel-in-rhyl" target="_blank" rel="noopener">Arriva bus services in Rhyl ↗</a><a href="https://www.traveline.cymru/" target="_blank" rel="noopener">Traveline Cymru journey planner ↗</a><a href="https://traws.cymru/en/1bws" target="_blank" rel="noopener">1bws tickets ↗</a></div><p class="muted">We do not publish fixed fares or frequencies here because these can change. Always confirm current services, fares, accessibility and disruption with the operator before setting off.</p></section>
-<section class="panel faq-list" id="family-faq" aria-labelledby="family-faq-title"><h2 id="family-faq-title">Planning family days out in North Wales: FAQs</h2>
-<details><summary>Where can we find free family days out in North Wales?</summary><p>Start with our free and low-cost guide, then use the day-out planner and select “Free activities”. Remember that parking, refreshments and optional activities may still cost money.</p></details>
-<details><summary>What can we do with children when it rains?</summary><p>Use the rainy-day guide and choose indoor activities in the planner. Check opening times, booking requirements, age suitability and any height restrictions directly with the attraction.</p></details>
-<details><summary>Are attraction prices and opening times guaranteed to be current?</summary><p>No. Providers can change prices, opening hours and availability. Family Fun Wales links to official information where possible; always confirm details with the attraction before setting off.</p></details>
-<details><summary>Can a local business or event organiser be included?</summary><p>Yes. Local family-friendly businesses and event organisers can contact Family Fun Wales to discuss a suitable listing or event submission. Inclusion is subject to review and available space.</p></details>
-</section>
 <section class="panel credits-panel"><h2>Photo credits</h2><p class="muted">Rhyl Promenade: Joe Blundell, CC BY-SA 3.0. Yr Wyddfa: Hefin Owen, CC BY-SA 2.0. Conwy Castle: Nilfanion, CC BY-SA 4.0. Pontcysyllte Aqueduct: kitmasterbloke, CC BY 2.0, via Wikimedia Commons. Images are linked to their source pages where possible.</p></section>
 <section class="panel partner-panel partner-compact" id="partners"><h2>Advertise with us</h2>
 <p>Do you run a holiday park, family attraction or local activity in North Wales? Put your business in front of families researching days out and holidays in the region.</p>
@@ -463,7 +457,7 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
 
   function hideListings() {
     root.hidden = true;
-    root.style.display = '';
+    root.style.display = 'none';
     replacement.textContent = 'Browse all places ↓';
     replacement.setAttribute('aria-expanded', 'false');
     note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
@@ -509,7 +503,7 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
         root.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         root.hidden = true;
-        root.style.display = '';
+        root.style.display = 'none';
         replacement.textContent = 'Browse all places ↓';
         replacement.setAttribute('aria-expanded', 'false');
         note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
