@@ -233,6 +233,142 @@ header nav a:hover,header nav a:focus-visible{background:var(--mint);color:var(-
  .hero-grid{margin-top:19px}
 }
 
+
+/* Brand identity refresh */
+header{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(30px,5vw,62px) 22px 30px;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(184,227,208,.11),transparent 34%),
+    linear-gradient(145deg,#142b3b 0%,#19394a 100%);
+  border-bottom:5px solid #b8e3d0;
+}
+header:before{
+  content:"";position:absolute;right:-110px;top:-180px;width:390px;height:390px;
+  border:1px solid rgba(184,227,208,.13);border-radius:50%;pointer-events:none;
+}
+header>.wrap{position:relative;z-index:1;max-width:1120px}
+.brand-row{display:flex;align-items:center;gap:clamp(20px,4vw,48px);max-width:1000px}
+.brand-dragon{
+  width:clamp(104px,15vw,172px);height:clamp(104px,15vw,172px);
+  object-fit:contain;flex:0 0 auto;padding:12px;border-radius:30px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(184,227,208,.25);
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.16));
+}
+.brand-copy{min-width:0}
+.brand-copy .kicker{font-size:clamp(11px,1.2vw,14px);letter-spacing:5px;color:#b8e3d0;margin:0 0 13px}
+.brand-copy h1{
+  max-width:780px;margin:0;color:#fff;font-size:clamp(39px,6.2vw,70px);
+  line-height:1.01;letter-spacing:-2.4px;font-weight:850;text-wrap:balance
+}
+.brand-copy h1 span{color:#b8e3d0}
+header .brand-tagline{
+  margin:30px 0 7px;color:#fff;font-size:clamp(21px,2.7vw,29px);
+  line-height:1.2;font-weight:800;letter-spacing:-.5px
+}
+header .brand-tagline+p{
+  max-width:760px;margin:10px 0 23px;color:#dce9e5;
+  font-size:clamp(15px,1.7vw,18px);line-height:1.65
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 23px}
+.hero-actions a{
+  min-height:54px;padding:14px 22px;border-radius:14px;font-size:16px;
+  box-shadow:0 5px 14px rgba(0,0,0,.12);transition:transform .18s ease,background .18s ease
+}
+.hero-actions a.primary{background:#b8e3d0;color:#142b3b}
+.hero-actions a.secondary{background:#fff;color:#142b3b;border:1px solid #dbe8e2}
+.hero-actions a:hover{transform:translateY(-2px)}
+header nav{
+  display:flex;gap:9px;flex-wrap:wrap;margin:0;padding:17px 0 0;
+  border-top:1px solid rgba(255,255,255,.2)
+}
+header nav a,header nav a.alt{
+  padding:10px 15px;border:1px solid rgba(184,227,208,.3);
+  border-radius:11px;background:rgba(255,255,255,.09);color:#f5faf7;font-size:14px
+}
+header nav a:hover,header nav a:focus-visible{background:#b8e3d0;color:#142b3b}
+.more-nav{margin-top:13px}
+.more-nav summary{color:#dce9e5;font-size:14px;font-weight:750;cursor:pointer;padding:5px 0}
+.more-nav summary::marker{color:#b8e3d0}
+.more-nav-links{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 2px}
+.more-nav-links a{padding:7px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.25);color:#e6f0ec;text-decoration:none;font-size:13px}
+.more-nav-links a:hover{background:rgba(255,255,255,.1)}
+.hero-grid{margin-top:25px;gap:14px}
+.hero-grid .photo{height:clamp(145px,18vw,205px);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+@media(max-width:650px){
+  header{padding:28px 17px 22px}
+  .brand-row{gap:14px;align-items:center}
+  .brand-dragon{width:88px;height:88px;padding:7px;border-radius:20px}
+  .brand-copy .kicker{font-size:9px;letter-spacing:2.6px;margin-bottom:7px}
+  .brand-copy h1{font-size:clamp(30px,8.2vw,42px);line-height:1.02;letter-spacing:-1px}
+  header .brand-tagline{font-size:21px;margin:22px 0 6px}
+  header .brand-tagline+p{font-size:15px;line-height:1.58;margin:8px 0 17px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
+  .hero-actions a{min-height:52px;padding:10px 12px;font-size:14px;text-align:center}
+  header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:13px}
+  header nav a,header nav a.alt{text-align:center;padding:10px 7px;font-size:13px}
+  .more-nav{margin-top:10px}
+  .hero-grid{margin-top:18px;grid-template-columns:1fr 1fr}
+  .hero-grid>div:first-child{grid-column:1/-1}
+  .hero-grid .photo{height:150px}
+}
+@media(prefers-reduced-motion:reduce){.hero-actions a{transition:none}}
+
+
+/* Scenic & impactful concept B */
+header {
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(34px,6vw,76px) 22px 34px;
+  background:
+    linear-gradient(90deg,rgba(8,29,43,.96) 0%,rgba(8,29,43,.88) 43%,rgba(8,29,43,.28) 100%),
+    linear-gradient(0deg,rgba(8,29,43,.35),rgba(8,29,43,.05)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Yr%20Wyddfa%20%E2%80%93%20Snowdon.jpg") center 48%/cover no-repeat;
+  border-bottom:5px solid #b8e3d0;
+}
+header>.wrap{position:relative;z-index:1;max-width:1120px}
+.brand-row{display:flex;align-items:center;gap:clamp(18px,3vw,38px)}
+.brand-dragon{
+  width:clamp(90px,12vw,142px);height:clamp(90px,12vw,142px);
+  object-fit:contain;flex:0 0 auto;padding:10px;border-radius:24px;
+  background:rgba(8,29,43,.54);border:1px solid rgba(184,227,208,.42)
+}
+.brand-copy .kicker{font-size:clamp(11px,1.2vw,14px);letter-spacing:5px;color:#b8e3d0;margin:0 0 12px}
+.brand-copy h1{
+  max-width:760px;margin:0;color:#fff;font-size:clamp(39px,6vw,68px);
+  line-height:1.02;letter-spacing:-2px;font-weight:850;text-wrap:balance;
+  text-shadow:0 3px 18px rgba(0,0,0,.22)
+}
+.brand-copy h1 span{color:#b8e3d0}
+header .brand-tagline{margin:27px 0 6px;color:#fff;font-size:clamp(21px,2.6vw,29px);font-weight:800}
+header .brand-tagline+p{max-width:700px;margin:9px 0 21px;color:#edf5f2;font-size:clamp(15px,1.7vw,18px);line-height:1.6}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+.hero-actions a{min-height:54px;padding:14px 22px;border-radius:14px;font-size:16px;box-shadow:0 5px 14px rgba(0,0,0,.16)}
+.hero-actions a.primary{background:#b8e3d0;color:#142b3b}
+.hero-actions a.secondary{background:#fff;color:#142b3b;border:1px solid #dbe8e2}
+header nav{display:flex;gap:9px;flex-wrap:wrap;margin:0;padding:15px 0 0;border-top:1px solid rgba(255,255,255,.25)}
+header nav a{padding:10px 15px;border:1px solid rgba(184,227,208,.35);border-radius:11px;background:rgba(8,29,43,.56);color:#fff;font-size:14px}
+header nav a:hover,header nav a:focus-visible{background:#b8e3d0;color:#142b3b}
+.more-nav{margin-top:12px}
+.more-nav summary{color:#f0f6f3;font-size:14px;font-weight:750;cursor:pointer}
+.more-nav-links{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 2px}
+.more-nav-links a{padding:7px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.3);background:rgba(8,29,43,.48);color:#fff;text-decoration:none;font-size:13px}
+/* The scenic hero image replaces the three-photo strip to avoid visual repetition. */
+header .hero-grid{display:none}
+@media(max-width:650px){
+  header{padding:27px 16px 23px;background-position:58% center}
+  .brand-row{gap:13px;align-items:center}
+  .brand-dragon{width:76px;height:76px;padding:6px;border-radius:18px}
+  .brand-copy .kicker{font-size:9px;letter-spacing:2.5px;margin-bottom:7px}
+  .brand-copy h1{font-size:clamp(30px,8vw,41px);line-height:1.03;letter-spacing:-1px}
+  header .brand-tagline{font-size:20px;margin:21px 0 5px}
+  header .brand-tagline+p{font-size:15px;line-height:1.55;margin:8px 0 16px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+  .hero-actions a{min-height:52px;padding:10px 11px;font-size:14px;text-align:center}
+  header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:12px}
+  header nav a{text-align:center;padding:10px 7px;font-size:13px}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://familyfunwales.co.uk/#website","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","description":"An independent guide to family days out, attractions, events and travel across North Wales.","inLanguage":"en-GB","publisher":{"@id":"https://familyfunwales.co.uk/#organization"}},{"@type":"Organization","@id":"https://familyfunwales.co.uk/#organization","name":"Family Fun Wales","url":"https://familyfunwales.co.uk/","logo":{"@type":"ImageObject","url":"https://familyfunwales.co.uk/welsh-dragon.png"},"email":"FamilyFunWales@icloud.com"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can we find free family days out in North Wales?","acceptedAnswer":{"@type":"Answer","text":"Start with the free and low-cost guide and use the day-out planner to filter for free activities. Parking, refreshments and optional activities may still cost money."}},{"@type":"Question","name":"What can we do with children when it rains?","acceptedAnswer":{"@type":"Answer","text":"Use the rainy-day guide and planner to find indoor activities. Confirm opening times, booking requirements and age suitability with the attraction."}},{"@type":"Question","name":"Are attraction prices and opening times guaranteed to be current?","acceptedAnswer":{"@type":"Answer","text":"No. Providers can change prices, opening hours and availability. Confirm details with the attraction before travelling."}}]}</script>
@@ -240,8 +376,8 @@ header nav a:hover,header nav a:focus-visible{background:var(--mint);color:var(-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RCV5YJTQSS"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RCV5YJTQSS');</script>
 </head><body><a class="skip-link" href="#main-content">Skip to main content</a>
-<header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family Fun Wales: family days out in North Wales</h1></div></div>
-<p class="brand-tagline">Your perfect day out starts here.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
+<header><div class="wrap"><div class="brand-row"><img class="brand-dragon" src="welsh-dragon.png" alt="Red Welsh dragon emblem"><div class="brand-copy"><div class="kicker">FAMILY FUN WALES</div><h1>Family days out in <span>North Wales</span></h1></div></div>
+<p class="brand-tagline">Big days out. Little adventures.</p><p>Beaches, funfairs, family attractions, rainy-day ideas and mountain adventures. Find something everyone will enjoy, from Rhyl and Towyn to Eryri and beyond.</p>
 <div class="hero-actions"><a class="primary" href="#planner">Plan your family day out <span aria-hidden="true">→</span></a><a class="secondary" href="#attractions">Browse attractions</a></div>
 <nav aria-label="Main navigation"><a href="#whats-on">What's on</a><a href="local-businesses.html">Local businesses</a><a href="a55-live-traffic.html">A55 live traffic</a><a href="fuel-prices.html">Fuel prices</a></nav>
 <details class="more-nav"><summary>More ways to explore North Wales</summary><div class="more-nav-links"><a href="free-days-out-north-wales.html">Free family days out</a><a href="rainy-day-activities-north-wales.html">Rainy-day ideas</a><a href="family-day-out-itineraries.html">Family itineraries</a><a href="#eryri-routes">Yr Wyddfa walks</a><a href="#travel">Bus &amp; train</a><a href="best-beaches-north-wales.html">Best beaches</a><a href="#about">About</a><a href="businesses.html">Advertise with us</a></div></details>
