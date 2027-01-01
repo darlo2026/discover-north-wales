@@ -367,4 +367,79 @@ document.getElementById("event-show-all").addEventListener("click",()=>{if(event
 document.getElementById("event-reset").addEventListener("click",()=>{document.getElementById("event-from").value="";document.getElementById("event-to").value="";document.getElementById("event-area").value="all";document.getElementById("event-type").value="all";showAllEvents=false;eventFiltersApplied=false;renderEvents();});
 fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Could not load events.json (HTTP "+response.status+")");return response.json();}).then(data=>{if(!Array.isArray(data))throw new Error("The events file must contain a JSON array");familyEvents=data;renderEvents();if(!familyEvents.length){document.getElementById("event-count").textContent="No event listings have been added yet. Browse the trusted event directories below or submit an event for consideration.";}}).catch(error=>{const count=document.getElementById("event-count");count.className="event-error";count.innerHTML="The event list is temporarily unavailable. You can still browse <a href=\"https://www.northwalesevents.com/events/\" target=\"_blank\" rel=\"noopener\">North Wales Events</a> or <a href=\"https://www.gonorthwales.co.uk/whats-on/events\" target=\"_blank\" rel=\"noopener\">Go North Wales events</a>. Event organisers can submit details using the button above.";console.warn("Family Fun Wales events:",error);});
 
-</script></body></html>
+</script><script>
+/* Independent events-calendar loader: deliberately isolated from the day-out planner. */
+(function () {
+  const byId = id => document.getElementById(id);
+  const count = byId('event-count');
+  const results = byId('event-results');
+  if (!count || !results) return;
+
+  // Detach any handlers from the older calendar code before installing this version.
+  ['event-filter','event-reset','event-show-all'].forEach(id => {
+    const old = byId(id); if (old) old.replaceWith(old.cloneNode(true));
+  });
+
+  let events = [];
+  let showAll = false;
+  let filtered = false;
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const niceDate = value => new Date(value + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
+
+  function render() {
+    const now = today();
+    const from = byId('event-from').value || now;
+    const to = byId('event-to').value || '9999-12-31';
+    const area = byId('event-area').value;
+    const type = byId('event-type').value;
+    const list = events.filter(e => e.end >= now && e.end >= from && e.start <= to &&
+      (area === 'all' || e.area === area) && (type === 'all' || e.type === type))
+      .sort((a,b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+    const visible = (showAll || filtered) ? list : list.slice(0,3);
+    results.replaceChildren();
+    visible.forEach(e => {
+      const card = document.createElement('article'); card.className = 'event-card';
+      const date = document.createElement('span'); date.className = 'event-date';
+      date.textContent = e.start < now && e.end >= now ? `Happening now · until ${niceDate(e.end)}` :
+        (e.start === e.end ? niceDate(e.start) : `${niceDate(e.start)} – ${niceDate(e.end)}`);
+      const heading = document.createElement('h3'); heading.textContent = e.title;
+      const place = document.createElement('p'); place.className = 'event-meta'; place.textContent = e.place;
+      const summary = document.createElement('p'); summary.textContent = e.summary;
+      const link = document.createElement('a'); link.href = e.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Check event details ↗';
+      card.append(date, heading, place, summary, link); results.append(card);
+    });
+    count.className = 'muted';
+    count.textContent = list.length ? ((showAll || filtered) ? `Showing all ${list.length} upcoming matching event${list.length===1?'':'s'}.` : `Showing the next ${visible.length} of ${list.length} upcoming events.`) :
+      'No upcoming events match those filters. Try widening the dates or choosing all areas.';
+    const toggle = byId('event-show-all');
+    toggle.hidden = list.length <= 3 && !showAll && !filtered;
+    toggle.textContent = showAll ? 'Show next 3 events' : 'View all events';
+  }
+
+  byId('event-filter').addEventListener('click', () => { showAll = false; filtered = true; render(); });
+  byId('event-show-all').addEventListener('click', () => { if (filtered) filtered = false; showAll = !showAll; render(); });
+  byId('event-reset').addEventListener('click', () => {
+    byId('event-from').value = ''; byId('event-to').value = '';
+    byId('event-area').value = 'all'; byId('event-type').value = 'all';
+    showAll = false; filtered = false; render();
+  });
+
+  fetch('/events.json?refresh=' + Date.now(), {cache:'no-store'})
+    .then(response => { if (!response.ok) throw new Error(`events.json returned HTTP ${response.status}`); return response.json(); })
+    .then(data => {
+      if (!Array.isArray(data)) throw new Error('events.json must contain a JSON array');
+      events = data.filter(e => e && typeof e.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.start) && /^\d{4}-\d{2}-\d{2}$/.test(e.end) && typeof e.place === 'string' && typeof e.summary === 'string' && typeof e.url === 'string');
+      render();
+      if (!events.length) count.textContent = 'No event listings have been added yet. Check the event links above for current listings.';
+    })
+    .catch(error => {
+      count.className = 'event-error';
+      count.textContent = 'The event list could not be loaded. Please use the event directory links above while we restore the listings.';
+      console.error('Family Fun Wales calendar:', error);
+    });
+})();
+</script>
+</body></html>
