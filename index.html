@@ -442,4 +442,68 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
     });
 })();
 </script>
+
+<script>
+/* Attraction directory recovery: give the directory its own click handler. */
+(function () {
+  const button = document.getElementById('browse');
+  const root = document.getElementById('results');
+  const note = document.getElementById('browse-note');
+  if (!button || !root || !note) return;
+
+  const replacement = button.cloneNode(true);
+  button.replaceWith(replacement);
+
+  replacement.addEventListener('click', function () {
+    try {
+      if (root.hidden || root.children.length === 0) {
+        if (typeof places === 'undefined' || !Array.isArray(places)) {
+          throw new Error('The attraction data is not available on this page.');
+        }
+        if (typeof renderCards === 'function') {
+          renderCards(places);
+        } else {
+          root.replaceChildren();
+          places.forEach(function (p) {
+            const card = document.createElement('article');
+            card.className = 'card';
+            const body = document.createElement('div');
+            body.className = 'cardbody';
+            const title = document.createElement('h3');
+            title.textContent = p.name || 'North Wales attraction';
+            const description = document.createElement('p');
+            description.textContent = p.description || 'Check visitor information with the provider.';
+            const link = document.createElement('a');
+            link.href = p.url || '#';
+            link.textContent = 'Visitor information ↗';
+            body.append(title, description, link);
+            card.append(body);
+            root.append(card);
+          });
+          root.hidden = false;
+        }
+        root.hidden = false;
+        root.style.display = 'grid';
+        replacement.textContent = 'Hide attraction listings ↑';
+        replacement.setAttribute('aria-expanded', 'true');
+        note.textContent = `Showing ${places.length} places and activities across North Wales. Check current opening, suitability, prices and booking with each provider.`;
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        root.hidden = true;
+        root.style.display = '';
+        replacement.textContent = 'Browse all places ↓';
+        replacement.setAttribute('aria-expanded', 'false');
+        note.textContent = 'Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';
+      }
+    } catch (error) {
+      root.hidden = false;
+      root.style.display = 'block';
+      root.textContent = 'Sorry, the attraction list could not be displayed. Please refresh the page and try again.';
+      note.textContent = error.message;
+      console.error('Family Fun Wales attraction directory:', error);
+    }
+  });
+})();
+</script>
+
 </body></html>
