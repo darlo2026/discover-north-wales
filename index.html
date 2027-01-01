@@ -578,8 +578,7 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
     if(opening){tools.hidden=false;root.hidden=false;root.style.display='grid';apply();b.textContent='Hide attraction listings ↑';b.setAttribute('aria-expanded','true');floating.style.display='block';tools.scrollIntoView({behavior:'smooth',block:'nearest'});}
     else{tools.hidden=true;root.hidden=true;root.style.display='none';b.textContent='Browse all 326 places ↓';b.setAttribute('aria-expanded','false');floating.style.display='none';note.textContent='Browse the 326-place directory or use the planner to narrow ideas.';document.getElementById('attractions').scrollIntoView({behavior:'smooth',block:'start'});}
   });
-  const floating=document.querySelector('body > button[aria-label*="Hide attraction listings"]');
-  floating.addEventListener('click',()=>{tools.hidden=true;root.hidden=true;root.style.display='none';b.textContent='Browse all 326 places ↓';b.setAttribute('aria-expanded','false');floating.style.display='none';note.textContent='Browse the 326-place directory or use the planner to narrow ideas.';document.getElementById('attractions').scrollIntoView({behavior:'smooth',block:'start'});});
+  floating.addEventListener('click',()=>{tools.hidden=true;root.hidden=true;root.style.display='none';b.textContent='Browse all places ↓';b.setAttribute('aria-expanded','false');floating.style.display='none';note.textContent='Browse the full North Wales attraction directory, or use the planner to narrow your ideas.';document.getElementById('attractions').scrollIntoView({behavior:'smooth',block:'start'});});
 })();
 </script>
 
