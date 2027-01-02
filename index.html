@@ -180,7 +180,7 @@ button{font:inherit}
 .directory-tools .directory-count{grid-column:1/-1;margin:0;color:#40515a;font-size:13px}
 #results.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 #results .card{overflow:hidden;border:1px solid #d8e3de;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(20,45,55,.06)}
-#results .card-visual{height:112px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0f1e9,#e8eff5);font-size:42px}
+#results .card>img{width:100%;height:150px;object-fit:cover;display:block;border-radius:12px 12px 0 0}#results .card-visual{height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0f1e9,#e8eff5);font-size:42px}
 #results .cardbody{padding:16px}
 #results .cardbody h3{margin:9px 0 6px;color:#173041;font-size:19px;line-height:1.25}
 #results .card-area{font-weight:700}
@@ -592,13 +592,13 @@ function renderCards(list){
   const duration=document.createElement("span");duration.textContent=(p.type==="food"?"Visit time: allow 45–90 min (estimate)":p.type==="nature"||p.type==="beach"?"Visit time: allow 1–3 hrs (estimate)":p.type==="history"?"Visit time: allow 1–2 hrs (estimate)":"Visit time: allow 1–3 hrs (estimate)");
   meta.append(age,duration);
   const practical=document.createElement("div");practical.className="card-practical";
-  const price=document.createElement("p");price.textContent="Cost: "+(p.cost==="free"?"No admission charge listed; check parking and optional activities":p.cost==="paid"?"Paid; check current ticket or menu prices with the provider":"Not confirmed; check current prices with the provider");
-  const parking=document.createElement("p");parking.textContent="Parking: check current arrangements and charges before travelling.";
-  const facilities=document.createElement("p");facilities.textContent="Facilities & access: check toilets, refreshments, step-free access and any booking or height restrictions with the provider.";
-  practical.append(price,parking,facilities);
-  const link=document.createElement("a");link.href=p.url;link.target="_blank";link.rel="noopener";link.textContent=p.reviewStatus==="check"?"Find on map ↗":"Official / visitor information ↗";
+  const price=document.createElement("p");price.textContent="Cost: "+(p.cost==="free"?"No admission charge listed":p.cost==="paid"?"Paid attraction":"Price not listed");
+  practical.append(price);
+  if(p.parking){const parking=document.createElement("p");parking.textContent="Parking: "+p.parking;practical.append(parking);}
+  if(p.facilities){const facilities=document.createElement("p");facilities.textContent="Facilities: "+p.facilities;practical.append(facilities);}
+  const link=document.createElement("a");link.href=p.detailPage||p.url||"#";if(/^https?:/i.test(link.href)){link.target="_blank";link.rel="noopener";}link.textContent=p.detailPage?"Read our attraction guide →":"Official visitor information ↗";
   const reviews=document.createElement("a");reviews.className="review-link";reviews.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name);reviews.target="_blank";reviews.rel="noopener";reviews.textContent="See visitor photos & Google reviews ↗";
-  body.append(tag,title,area,desc,meta,practical,link);if(p.detailPage){const guide=document.createElement("a");guide.className="review-link";guide.href=p.detailPage;guide.textContent="Read our family guide →";guide.style.display="block";guide.style.marginTop=".6rem";body.appendChild(guide);}if(p.reviewStatus==="check"){const review=document.createElement("p");review.className="muted";review.style.fontSize="12px";review.textContent="New discovery listing: check current operation, family suitability, access and prices before travelling.";body.appendChild(review);}if(p.sourceUrl){const source=document.createElement("a");source.className="review-link";source.href=p.sourceUrl;source.target="_blank";source.rel="noopener";source.textContent="Browse North Wales attraction directory ↗";body.appendChild(source);}if(p.name==="Welsh Mountain Zoo, Colwyn Bay"){const credit=document.createElement("p");credit.className="muted";credit.style.fontSize="12px";credit.textContent="Photo: Frombowen, CC BY-SA 4.0, via Wikimedia Commons.";body.appendChild(credit);}if(p.detailPage){const detail=document.createElement("a");detail.className="detail-link";detail.href=p.detailPage;detail.textContent="Full family visit guide: prices, opening & booking ↗";body.appendChild(detail);}body.appendChild(reviews);card.appendChild(body);root.appendChild(card);
+  body.append(tag,title,area,desc,meta,practical,link);if(p.detailPage){const guide=document.createElement("a");guide.className="review-link";guide.href=p.detailPage;guide.textContent="Read our family guide →";guide.style.display="block";guide.style.marginTop=".6rem";body.appendChild(guide);}if(p.reviewStatus==="check"){const review=document.createElement("p");review.className="muted listing-note";review.textContent="Listing details are being checked. Confirm current opening and prices with the venue before travelling.";body.appendChild(review);}if(p.name==="Welsh Mountain Zoo, Colwyn Bay"){const credit=document.createElement("p");credit.className="muted";credit.style.fontSize="12px";credit.textContent="Photo: Frombowen, CC BY-SA 4.0, via Wikimedia Commons.";body.appendChild(credit);}if(p.detailPage){const detail=document.createElement("a");detail.className="detail-link";detail.href=p.detailPage;detail.textContent="Full family visit guide: prices, opening & booking ↗";body.appendChild(detail);}body.appendChild(reviews);card.appendChild(body);root.appendChild(card);
  });
 }
 function plan(){
@@ -803,11 +803,12 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
       const age=document.createElement('span');age.textContent=p.familyFit||'Age suitability: check provider guidance';
       const duration=document.createElement('span');duration.textContent=p.type==='food'?'Allow 45–90 min (estimate)':p.type==='history'?'Allow 1–2 hrs (estimate)':'Allow 1–3 hrs (estimate)';
       meta.append(age,duration);
-      const link=document.createElement('a');link.href=p.url||'#';link.target='_blank';link.rel='noopener';link.textContent=p.reviewStatus==='check'?'Find on map ↗':'Official / visitor information ↗';
+      const link=document.createElement('a');link.href=p.detailPage||p.url||'#';if(/^https?:/i.test(link.href)){link.target='_blank';link.rel='noopener';}link.textContent=p.detailPage?'Read our attraction guide →':'Official visitor information ↗';
       const practical=document.createElement('div');practical.className='card-practical';
-      const cost=document.createElement('p');cost.textContent='Cost: '+(p.cost==='free'?'No admission charge listed; check parking and extras':p.cost==='paid'?'Paid; check current prices with provider':'Check current prices with provider');
-      const parking=document.createElement('p');parking.textContent='Parking and facilities: check current arrangements with the provider.';
-      practical.append(cost,parking);
+      const cost=document.createElement('p');cost.textContent='Cost: '+(p.cost==='free'?'No admission charge listed':p.cost==='paid'?'Paid attraction':'Price not listed');
+      practical.append(cost);
+      if(p.parking){const parking=document.createElement('p');parking.textContent='Parking: '+p.parking;practical.append(parking);}
+      if(p.facilities){const facilities=document.createElement('p');facilities.textContent='Facilities: '+p.facilities;practical.append(facilities);}
       body.append(tag,title,area,desc,meta,practical,link);
       if(p.detailPage){const guide=document.createElement('a');guide.className='review-link';guide.href=p.detailPage;guide.textContent='Read our family guide →';guide.style.display='block';guide.style.marginTop='.6rem';body.append(guide);}
       const reviews=document.createElement('a');reviews.className='review-link';reviews.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name);reviews.target='_blank';reviews.rel='noopener';reviews.textContent='See visitor photos & reviews ↗';body.append(reviews);
@@ -821,7 +822,7 @@ fetch("events.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw ne
     const q=$('directory-search').value.trim().toLowerCase(),area=$('directory-area').value,type=$('directory-type').value,cost=$('directory-cost').value,weather=$('directory-weather').value;
     const found=places.filter(p=>(!q||(p.name+' '+(p.description||'')+' '+p.area+' '+p.type).toLowerCase().includes(q))&&(area==='all'||p.area===area)&&(type==='all'||p.type===type)&&(cost==='all'||p.cost===cost)&&(weather==='all'||p.weather==='all'||p.weather===weather));
     render(found);$('directory-count').textContent=`Showing ${found.length} of ${places.length} places and activities.`;
-    note.textContent=`Showing ${found.length} of ${places.length} places and activities. Check current opening, suitability, prices and booking with each provider.`;
+    note.textContent=`Showing ${found.length} of ${places.length} places and activities. Open a listing for its visitor guide or official venue information.`;
   }
   ['directory-search','directory-area','directory-type','directory-cost','directory-weather'].forEach(id=>$(id).addEventListener(id==='directory-search'?'input':'change',apply));
   $('directory-reset').addEventListener('click',()=>{$('directory-search').value='';['directory-area','directory-type','directory-cost','directory-weather'].forEach(id=>$(id).value='all');apply();});
