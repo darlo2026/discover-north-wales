@@ -1,0 +1,7 @@
+FAMILY FUN WALES — ATTRACTION VISITOR GUIDE UPDATE
+
+Contains 52 updated individual attraction HTML pages. Each page now has a dedicated Family visitor guide section with attraction-specific planning advice, family considerations and ticket/opening guidance. Provider-backed details have direct official-source links.
+
+Specific provider checks added/expanded for Welsh Mountain Zoo, Anglesey Sea Zoo, Bodnant Garden, Conwy Castle, Chirk Castle, SC2 Rhyl, Zip World Fforest Coaster, Great Orme Tramway, Portmeirion, Manorafon Farm Park and Snowdon Mountain Railway. Other pages contain tailored practical guidance and explicitly direct visitors to verify live details with the provider; unverified prices/hours/access have not been invented.
+
+Upload: replace the existing repository attractions/ folder with this attractions/ folder. Do not replace the homepage, CNAME, events.json, places.json or other root files.
