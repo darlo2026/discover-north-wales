@@ -1,0 +1,19 @@
+FAMILY FUN WALES — SEO UPDATE
+Prepared from the repository ZIP supplied on 2 January 2027.
+
+Changes made:
+- Updated page titles across 129 HTML files to concise, topic-led titles with the Family Fun Wales brand.
+- Shortened meta descriptions across the HTML pages to keep them within typical search-result snippet lengths.
+- Synced Open Graph title and description tags where present.
+- Expanded the Conwy & Llandudno and Wrexham & Llangollen regional guides with useful, non-time-sensitive planning content based on the attractions already linked on those pages.
+- Preserved the existing site design, page URLs, canonical URLs, CNAME, JSON data, event data, images and sitemap files.
+
+Checks:
+- All 129 HTML files have a title and meta description.
+- The main sitemap contains 60 URLs and every listed local URL exists in this package.
+- No title exceeds 60 characters after the update.
+- Meta descriptions were shortened to a maximum of 155 characters.
+
+Important:
+- Opening times, prices, weather, transport and availability can change. This update does not claim to verify live attraction information.
+- Google indexing is controlled by Google. Uploading these changes does not guarantee immediate indexing or ranking.
